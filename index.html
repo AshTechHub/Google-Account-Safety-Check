@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Account Safety Check</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--mut:#6b6b70;--card:#f5f5f7;--line:#dcdce0;--acc:#1a56db;--on:#fff;--bad:#b42318;--ok:#157f3b}
+@media (prefers-color-scheme:dark){:root{--bg:#18181b;--fg:#f2f2f3;--mut:#a1a1aa;--card:#232328;--line:#3a3a41;--acc:#7aa2ff;--on:#111;--bad:#ff8b81;--ok:#5fd68a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.2rem;margin:0 0 .4em}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+p{margin:.4em 0}.mut{color:var(--mut);font-size:.92rem}
+button,a.btn{font:inherit;background:var(--acc);color:var(--on);border:0;border-radius:8px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+button.sel{outline:2px solid var(--acc)}
+input{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+.step{border-top:1px solid var(--line);padding:12px 0}.step:first-child{border-top:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+ol,ul{padding-left:20px;margin:.4em 0}
+</style></head><body><main>
+<h1>Google Account Safety Check</h1>
+<p class="mut">A guide, not a detector. Only Google can see real login activity, so this tool can never prove an account is safe. Nothing you type here is stored, and only an anonymous hash prefix is sent for the password check.</p>
+<section id="pw"><h2>1. Password check</h2>
+<p class="mut">Your password is hashed in your browser. Only the first 5 characters of the hash go to Pwned Passwords. The password itself never leaves your device.</p>
+<input type="password" id="pwi" autocomplete="off" placeholder="Type a password to test">
+<div class="row"><button id="pwb">Check password</button></div>
+<p id="pwr" aria-live="polite"></p></section><section id="br"><h2>2. Email breach lookup</h2>
+<p>Open the free Have I Been Pwned search and enter your Gmail address there. It lists known leaks your email appeared in.</p>
+<div class="row"><a class="btn" href="https://haveibeenpwned.com" target="_blank" rel="noopener">Open Have I Been Pwned</a></div>
+<p class="mut">"Oh no, pwned" means your email is in at least one leak. Check each breach's data types: leaked passwords matter most. If you reused that password anywhere, change it. "Good news" only means no known leak, not that you are safe.</p>
+<p>What did it say?</p>
+<div class="row" id="brc"><button class="alt" data-v="1">Found in breaches</button><button class="alt" data-v="0">No breaches found</button></div></section><section id="au"><h2>3. Google account audit</h2>
+<p class="mut">Open each page in a new tab, look for anything you don't recognize, then mark what you saw.</p>
+<div id="steps"></div></section><section id="sm"><h2>4. Summary and action plan</h2>
+<div class="row"><button id="smb">Show my summary</button></div>
+<div id="smo" aria-live="polite"></div></section>
+</main>
+<script>
+const state={pw:null,breach:null,steps:{}};
+const $=id=>document.getElementById(id);
+async function sha1(t){const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
+$('pwb').onclick=async()=>{
+const o=$('pwr'),v=$('pwi').value;
+if(!v){o.className='';o.textContent='Type a password first.';return}
+o.className='';o.textContent='Checking...';
+try{
+const h=await sha1(v),pre=h.slice(0,5),suf=h.slice(5);
+const r=await fetch('https://api.pwnedpasswords.com/range/'+pre,{headers:{'Add-Padding':'true'}});
+if(!r.ok)throw new Error('bad response');
+let n=0;
+for(const l of (await r.text()).split('\n')){const [x,c]=l.trim().split(':');if(x===suf)n=+c}
+state.pw=n;
+if(n>0){o.className='bad';o.textContent='Found in known leaks '+n.toLocaleString()+' times. Do not use it anywhere.'}
+else{o.className='';o.textContent='Not found in known leaks. That does not guarantee it is strong or unused by others, so make it long and unique.'}
+}catch(e){o.className='bad';o.textContent='Could not reach the password service. Check your connection and try again.'}
+$('pwi').value=''};
+document.querySelectorAll('#brc button').forEach(b=>b.onclick=()=>{
+state.breach=+b.dataset.v;
+document.querySelectorAll('#brc button').forEach(x=>x.classList.toggle('sel',x===b))});
+const STEPS=[
+['Recent security activity','https://myaccount.google.com/notifications','Look for sign-ins or alerts you do not recognize, especially from unfamiliar places or at odd times.'],
+['Devices signed in','https://myaccount.google.com/device-activity','Look for phones or computers you do not own. Sign out any you do not recognize.'],
+['2-step verification and passkeys','https://myaccount.google.com/signinoptions/two-step-verification','Make sure it is on, and that every listed phone, key or app is yours. Remove unknown methods.'],
+['Recovery email and phone','https://myaccount.google.com/recovery/email','Hackers often swap these so they can take the account back later. Both must be yours.'],
+['Third-party apps with access','https://myaccount.google.com/connections','Remove apps or sites you do not remember or no longer use.'],
+['Gmail forwarding, filters, delegates','https://mail.google.com/mail/u/0/#settings/fwdandpop','Check Forwarding for unknown addresses. Then check the Filters tab for rules that forward or delete mail, and the Accounts tab for delegates.']];
+STEPS.forEach((st,i)=>{
+const d=document.createElement('div');d.className='step';
+d.innerHTML='<strong>'+(i+1)+'. '+st[0]+'</strong><p class="mut">'+st[2]+'</p><div class="row"><a class="btn" href="'+st[1]+'" target="_blank" rel="noopener">Open page</a><button class="alt" data-v="ok">Looks fine</button><button class="alt" data-v="sus">Looks suspicious</button></div>';
+d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+state.steps[i]=b.dataset.v;
+d.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))});
+$('steps').appendChild(d)});
+$('smb').onclick=()=>{
+const sus=STEPS.filter((_,i)=>state.steps[i]==='sus').map(x=>x[0]);
+const skipped=STEPS.length-Object.keys(state.steps).length;
+const risk=sus.length||state.breach===1||state.pw>0;
+let h='<ul>';
+h+='<li>Password check: '+(state.pw===null?'not run':state.pw>0?'<span class="bad">found in leaks</span>':'not found in known leaks')+'</li>';
+h+='<li>Email breaches: '+(state.breach===null?'not checked':state.breach===1?'<span class="bad">email found in breaches</span>':'none reported')+'</li>';
+h+='<li>Audit: '+(sus.length?'<span class="bad">suspicious: '+sus.join(', ')+'</span>':'nothing suspicious marked')+(skipped?' ('+skipped+' steps not done)':'')+'</li></ul>';
+if(risk){h+='<p><strong>Recommended recovery steps, in order:</strong></p><ol><li>Use a clean device you trust (no unknown software).</li><li>Change your Google password to a new, long, unique one.</li><li>Sign out all devices from the devices page.</li><li>Remove unknown apps, forwarding rules, filters and delegates.</li><li>Turn on 2-step verification (passkeys are best) and fix recovery email and phone.</li><li>If locked out, use <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener">Google account recovery</a>.</li><li>Change the password anywhere you reused it, and warn contacts if the account sent odd messages.</li></ol>'}
+else{h+='<p>Nothing alarming was flagged. This is not proof of safety, since only Google sees real login activity. Keep 2-step verification on, use a unique password, and re-run this check every few months.</p>'}
+$('smo').innerHTML=h};
+</script></body></html>
