@@ -22,6 +22,8 @@ button.alt:not(.eye){box-shadow:0 3px 0 var(--line)}
 button:not(.eye):hover,a.btn:hover{filter:brightness(1.1)}
 button:not(.eye):active,a.btn:active{transform:translateY(3px) scale(.97);box-shadow:0 0 0 transparent;filter:brightness(.92)}
 button.alt.sel{background:var(--acc);color:var(--on);border-color:var(--acc);outline:0}
+button.alt.sel[data-v="ok"],button.alt.sel[data-v="0"]{background:#15803d;color:#fff;border-color:#15803d}
+button.alt.sel[data-v="sus"],button.alt.sel[data-v="1"]{background:#c0261b;color:#fff;border-color:#c0261b}
 .eye{transition:transform .08s}.eye:active{transform:translateY(-50%) scale(.85)}
 button:focus-visible,a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){button,a.btn,.eye{transition:none}}
