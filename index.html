@@ -78,9 +78,10 @@ let n=0;
 for(const l of (await r.text()).split('\n')){const [x,c]=l.trim().split(':');if(x===suf)n=+c}
 state.pw=n;
 if(n>0){o.className='bad';o.textContent='Found in known leaks '+n.toLocaleString()+' times. Do not use it anywhere.'}
-else{o.className='';o.textContent='Not found in known leaks. That does not guarantee it is strong or unused by others, so make it long and unique.'}
+else{o.className='ok';o.textContent='Not found in known leaks. That does not guarantee it is strong or unused by others, so make it long and unique.'}
 }catch(e){o.className='bad';o.textContent='Could not reach the password service. Check your connection and try again.'}
 $('pwi').value=''};
+$('pwi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('pwb').click()}});
 document.querySelectorAll('#brc button').forEach(b=>b.onclick=()=>{
 const off=state.breach===+b.dataset.v;state.breach=off?null:+b.dataset.v;
 document.querySelectorAll('#brc button').forEach(x=>x.classList.toggle('sel',!off&&x===b))});
