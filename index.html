@@ -49,7 +49,7 @@ input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--a
 .dot{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--mut);transition:background .15s,border-color .15s}
 .step[data-s="ok"] .dot{background:#15803d;border-color:#15803d}
 .step[data-s="sus"] .dot{background:#c0261b;border-color:#c0261b}
-.prog{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.prog{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:4px 0;padding:10px 0;background:var(--surf);border-bottom:1px solid var(--line)}
 .bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .25s}
 #pt{white-space:nowrap}
