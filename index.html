@@ -16,6 +16,7 @@ button.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
 button.sel{outline:2px solid var(--acc)}
 input{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
 .pwwrap{position:relative}#pwi{padding-right:46px}.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;color:var(--mut);border:0;padding:8px;line-height:0}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:12px;font-size:.88rem;color:var(--mut)}footer a{color:var(--acc)}
 .bad{color:var(--bad)}.ok{color:var(--ok)}
 .step{border-top:1px solid var(--line);padding:12px 0}.step:first-child{border-top:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -35,9 +36,15 @@ ol,ul{padding-left:20px;margin:.4em 0}
 <p>What did it say?</p>
 <div class="row" id="brc"><button class="alt" data-v="1">Found in breaches</button><button class="alt" data-v="0">No breaches found</button></div></section><section id="au"><h2>3. Google account audit</h2>
 <p class="mut">Open each page in a new tab, look for anything you don't recognize, then mark what you saw.</p>
+<p class="mut"><strong>Checking more than one Google account?</strong> Every link opens your first signed-in account. Switch accounts from the profile icon at the top right first, or you will audit the wrong one.</p>
 <div id="steps"></div></section><section id="sm"><h2>4. Summary and action plan</h2>
 <div class="row"><button id="smb">Show my summary</button></div>
 <div id="smo" aria-live="polite"></div></section>
+<footer>
+<p>Made by <strong>AshMade</strong>. <span id="src"></span></p>
+<p>Independent project, not affiliated with Google or Have I Been Pwned.</p>
+<p>Nothing you type is stored. Passwords are hashed in your browser and only the first 5 characters of the hash are sent.</p>
+</footer>
 </main>
 <script>
 const state={pw:null,breach:null,steps:{}};
@@ -45,6 +52,7 @@ const $=id=>document.getElementById(id);
 const EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYEOFF='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 $('eye').innerHTML=EYE;
+if(location.hostname.endsWith('.github.io')){const u=location.hostname.split('.')[0],r=location.pathname.split('/')[1];if(r){const a=document.createElement('a');a.href='https://github.com/'+u+'/'+r;a.textContent='View the source code';a.target='_blank';a.rel='noopener';$('src').appendChild(a)}}
 $('eye').onclick=()=>{const i=$('pwi'),show=i.type==='password';i.type=show?'text':'password';$('eye').innerHTML=show?EYEOFF:EYE;$('eye').setAttribute('aria-label',show?'Hide password':'Show password')};
 async function sha1(t){const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
 $('pwb').onclick=async()=>{
@@ -71,7 +79,7 @@ const STEPS=[
 ['2-step verification and passkeys','https://myaccount.google.com/signinoptions/two-step-verification','Make sure it is on, and that every listed phone, key or app is yours. Remove unknown methods.'],
 ['Recovery email and phone','https://myaccount.google.com/recovery/email','Hackers often swap these so they can take the account back later. Both must be yours.'],
 ['Third-party apps with access','https://myaccount.google.com/connections','Remove apps or sites you do not remember or no longer use.'],
-['Gmail forwarding, filters, delegates','https://mail.google.com/mail/u/0/#settings/fwdandpop','Use a computer for this step: this link will not open Gmail settings inside the phone app. Check Forwarding for unknown addresses. Then check the Filters tab for rules that forward or delete mail, and the Accounts tab for delegates.']];
+['Gmail forwarding, filters, delegates','https://mail.google.com/mail/u/0/#settings/fwdandpop','Gmail forwarding settings may not show on a phone, so use a computer, or open the link in your phone browser (not the Gmail app) and switch to Desktop site mode. Check Forwarding for unknown addresses. Then check the Filters tab for rules that forward or delete mail, and the Accounts tab for delegates.']];
 STEPS.forEach((st,i)=>{
 const d=document.createElement('div');d.className='step';
 d.innerHTML='<strong>'+(i+1)+'. '+st[0]+'</strong><p class="mut">'+st[2]+'</p><div class="row"><a class="btn" href="'+st[1]+'" target="_blank" rel="noopener">Open page</a><button class="alt" data-v="ok">Looks fine</button><button class="alt" data-v="sus">Looks suspicious</button></div>';
