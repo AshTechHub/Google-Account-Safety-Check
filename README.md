@@ -1,5 +1,9 @@
 # Account Safety Check
 
+**Official site:** https://ashtechhub.github.io/Google-Account-Safety-Check/
+
+This is the only official address. Copies elsewhere are not made or checked by AshMade.
+
 A free, simple guide to help you check whether your Google account may be compromised.
 
 **Important:** this is a guide, not a detector. Only Google can see real login activity, so no outside tool can prove an account is safe.
