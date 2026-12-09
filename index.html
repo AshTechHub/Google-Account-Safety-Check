@@ -17,6 +17,14 @@ button.sel{outline:2px solid var(--acc)}
 input{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
 .pwwrap{position:relative}#pwi{padding-right:46px}.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;color:var(--mut);border:0;padding:8px;line-height:0}
 footer{border-top:1px solid var(--line);margin-top:28px;padding-top:12px;font-size:.88rem;color:var(--mut)}footer a{color:var(--acc)}
+button:not(.eye),a.btn{box-shadow:0 3px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s,filter .15s,background .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+button.alt:not(.eye){box-shadow:0 3px 0 var(--line)}
+button:not(.eye):hover,a.btn:hover{filter:brightness(1.1)}
+button:not(.eye):active,a.btn:active{transform:translateY(3px) scale(.97);box-shadow:0 0 0 transparent;filter:brightness(.92)}
+button.alt.sel{background:var(--acc);color:var(--on);border-color:var(--acc);outline:0}
+.eye{transition:transform .08s}.eye:active{transform:translateY(-50%) scale(.85)}
+button:focus-visible,a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){button,a.btn,.eye{transition:none}}
 .bad{color:var(--bad)}.ok{color:var(--ok)}
 .step{border-top:1px solid var(--line);padding:12px 0}.step:first-child{border-top:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -41,7 +49,8 @@ ol,ul{padding-left:20px;margin:.4em 0}
 <div class="row"><button id="smb">Show my summary</button></div>
 <div id="smo" aria-live="polite"></div></section>
 <footer>
-<p>Made by <strong>AshMade</strong>. <span id="src"></span></p>
+<p>Made by <strong>AshMade</strong>. <a href="https://github.com/AshTechHub/Google-Account-Safety-Check" target="_blank" rel="noopener">View the source code</a></p>
+<p>Official address: <strong>ashtechhub.github.io/Google-Account-Safety-Check</strong>. Always check the address bar. If it differs, it is not the original.</p>
 <p>Independent project, not affiliated with Google or Have I Been Pwned.</p>
 <p>Nothing you type is stored. Passwords are hashed in your browser and only the first 5 characters of the hash are sent.</p>
 </footer>
@@ -52,7 +61,7 @@ const $=id=>document.getElementById(id);
 const EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYEOFF='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 $('eye').innerHTML=EYE;
-if(location.hostname.endsWith('.github.io')){const u=location.hostname.split('.')[0],r=location.pathname.split('/')[1];if(r){const a=document.createElement('a');a.href='https://github.com/'+u+'/'+r;a.textContent='View the source code';a.target='_blank';a.rel='noopener';$('src').appendChild(a)}}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button,a.btn')&&navigator.vibrate)try{navigator.vibrate(12)}catch(_){}});
 $('eye').onclick=()=>{const i=$('pwi'),show=i.type==='password';i.type=show?'text':'password';$('eye').innerHTML=show?EYEOFF:EYE;$('eye').setAttribute('aria-label',show?'Hide password':'Show password')};
 async function sha1(t){const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
 $('pwb').onclick=async()=>{
