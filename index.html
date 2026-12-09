@@ -80,8 +80,8 @@ else{o.className='';o.textContent='Not found in known leaks. That does not guara
 }catch(e){o.className='bad';o.textContent='Could not reach the password service. Check your connection and try again.'}
 $('pwi').value=''};
 document.querySelectorAll('#brc button').forEach(b=>b.onclick=()=>{
-state.breach=+b.dataset.v;
-document.querySelectorAll('#brc button').forEach(x=>x.classList.toggle('sel',x===b))});
+const off=state.breach===+b.dataset.v;state.breach=off?null:+b.dataset.v;
+document.querySelectorAll('#brc button').forEach(x=>x.classList.toggle('sel',!off&&x===b))});
 const STEPS=[
 ['Recent security activity','https://myaccount.google.com/notifications','Look for sign-ins or alerts you do not recognize, especially from unfamiliar places or at odd times.'],
 ['Devices signed in','https://myaccount.google.com/device-activity','Look for phones or computers you do not own. Sign out any you do not recognize.'],
@@ -93,8 +93,8 @@ STEPS.forEach((st,i)=>{
 const d=document.createElement('div');d.className='step';
 d.innerHTML='<strong>'+(i+1)+'. '+st[0]+'</strong><p class="mut">'+st[2]+'</p><div class="row"><a class="btn" href="'+st[1]+'" target="_blank" rel="noopener">Open page</a><button class="alt" data-v="ok">Looks fine</button><button class="alt" data-v="sus">Looks suspicious</button></div>';
 d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-state.steps[i]=b.dataset.v;
-d.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))});
+const off=state.steps[i]===b.dataset.v;if(off)delete state.steps[i];else state.steps[i]=b.dataset.v;
+d.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',!off&&x===b))});
 $('steps').appendChild(d)});
 $('smb').onclick=()=>{
 const sus=STEPS.filter((_,i)=>state.steps[i]==='sus').map(x=>x[0]);
