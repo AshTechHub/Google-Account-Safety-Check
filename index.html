@@ -30,6 +30,10 @@ button:focus-visible,a.btn:focus-visible{outline:3px solid var(--acc);outline-of
 .bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn);font-weight:600}
 .step{border-top:1px solid var(--line);padding:12px 0}.step:first-child{border-top:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;max-width:440px}
+.choice button{padding:10px 4px;font-size:.94rem;text-align:center;min-width:0;line-height:1.3}
+.block{display:block;width:100%;text-align:center;margin-top:8px}.row .block{margin-top:0}
+@media(min-width:521px){.block{display:inline-block;width:auto}}
 ol,ul{padding-left:20px;margin:.4em 0}
 </style></head><body><main>
 <h1>Google Account Safety Check</h1>
@@ -38,13 +42,13 @@ ol,ul{padding-left:20px;margin:.4em 0}
 <p class="mut">Your password is hashed in your browser. Only the first 5 characters of the hash go to Pwned Passwords. The password itself never leaves your device.</p>
 <p class="mut"><strong>Stay safe:</strong> only use this check on the official link you trust, and never type passwords into sites you do not recognize. If unsure, test a password similar to yours instead of the exact one.</p>
 <div class="pwwrap"><input type="password" id="pwi" autocomplete="off" placeholder="Type a password to test"><button type="button" id="eye" class="eye" aria-label="Show password"></button></div>
-<div class="row"><button id="pwb">Check password</button></div>
+<div class="row"><button id="pwb" class="block">Check password</button></div>
 <p id="pwr" aria-live="polite"></p></section><section id="br"><h2>2. Email breach lookup</h2>
 <p>Open the free Have I Been Pwned search and enter your Gmail address there. It lists known leaks your email appeared in.</p>
-<div class="row"><a class="btn" href="https://haveibeenpwned.com" target="_blank" rel="noopener">Open Have I Been Pwned</a></div>
+<div class="row"><a class="btn block" href="https://haveibeenpwned.com" target="_blank" rel="noopener">Open Have I Been Pwned</a></div>
 <p class="mut">"Oh no, pwned" means your email is in at least one leak. Check each breach's data types: leaked passwords matter most. If you reused that password anywhere, change it. "Good news" only means no known leak, not that you are safe.</p>
 <p>What did it say?</p>
-<div class="row" id="brc"><button class="alt" data-v="1">Found in breaches</button><button class="alt" data-v="0">No breaches found</button></div></section><section id="au"><h2>3. Google account audit</h2>
+<div class="choice" id="brc"><button class="alt" data-v="1">Found in breaches</button><button class="alt" data-v="0">No breaches found</button></div></section><section id="au"><h2>3. Google account audit</h2>
 <p class="mut">Open each page in a new tab, look for anything you don't recognize, then mark what you saw.</p>
 <p class="mut"><strong>Checking more than one Google account?</strong> Every link opens your first signed-in account. Switch accounts from the profile icon at the top right first, or you will audit the wrong one.</p>
 <div id="steps"></div></section><section id="sm"><h2>4. Summary and action plan</h2>
@@ -94,7 +98,7 @@ const STEPS=[
 ['Gmail forwarding, filters, delegates','https://mail.google.com/mail/u/0/#settings/fwdandpop','Gmail forwarding settings may not show on a phone, so use a computer, or open the link in your phone browser (not the Gmail app) and switch to Desktop site mode. Check Forwarding for unknown addresses. Then check the Filters tab for rules that forward or delete mail, and the Accounts tab for delegates.']];
 STEPS.forEach((st,i)=>{
 const d=document.createElement('div');d.className='step';
-d.innerHTML='<strong>'+(i+1)+'. '+st[0]+'</strong><p class="mut">'+st[2]+'</p><div class="row"><a class="btn" href="'+st[1]+'" target="_blank" rel="noopener">Open page</a><button class="alt" data-v="ok">Looks fine</button><button class="alt" data-v="sus">Looks suspicious</button></div>';
+d.innerHTML='<strong>'+(i+1)+'. '+st[0]+'</strong><p class="mut">'+st[2]+'</p><a class="btn block" href="'+st[1]+'" target="_blank" rel="noopener">Open page</a><div class="choice"><button class="alt" data-v="ok">Looks fine</button><button class="alt" data-v="sus">Looks suspicious</button></div>';
 d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
 const off=state.steps[i]===b.dataset.v;if(off)delete state.steps[i];else state.steps[i]=b.dataset.v;
 d.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',!off&&x===b))});
