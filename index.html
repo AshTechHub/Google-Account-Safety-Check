@@ -3,82 +3,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google Account Safety Check</title>
 <style>
-:root{color-scheme:light dark;--paper:#f4f6fa;--surf:#fff;--ink:#14181f;--mut:#5b6472;--line:#dde2ea;--acc:#3d4fd1;--on:#fff;--bad:#b42318;--ok:#157f3b;--warn:#b45309;--nw:28px;--pad:40px;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
+:root{color-scheme:light dark;--paper:#f4f6fa;--surf:#fff;--ink:#14181f;--mut:#5b6472;--line:#dde2ea;--acc:#3d4fd1;--on:#fff;--bad:#b42318;--ok:#157f3b;--warn:#b45309;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
 @media (prefers-color-scheme:dark){:root{--paper:#0f1420;--surf:#171d2b;--ink:#e8ecf4;--mut:#9aa4b6;--line:#2a3246;--acc:#8c9bff;--on:#0f1420;--bad:#ff8b81;--ok:#5fd68a;--warn:#fbbf24}}
-@media (min-width:521px){:root{--nw:32px;--pad:52px}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:720px;margin:0 auto;padding:28px 14px 72px}
-@media (min-width:521px){main{padding:48px 24px 96px}}
-h1,h2{font-family:var(--serif);letter-spacing:-.01em;line-height:1.2}
-h1{font-size:clamp(1.7rem,6vw,2.4rem);margin:0}
-h2{font-size:1.3rem;margin:0 0 .5em;min-height:var(--nw);display:flex;align-items:center}
-p{margin:.45em 0}.mut{color:var(--mut);font-size:.93rem}
-.hero{display:flex;gap:14px;align-items:center;margin-bottom:12px}
-.logo{flex:none;width:44px;height:44px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center}
-.lead{font-size:1.05rem;max-width:60ch}
-.note{border-left:3px solid var(--acc);padding:6px 0 6px 12px;margin:16px 0 30px;color:var(--mut);font-size:.93rem}
-section{position:relative;padding:0 0 34px var(--pad)}
-section::before{content:"";position:absolute;left:calc(var(--nw)/2 - 1px);top:calc(var(--nw) + 4px);bottom:4px;width:2px;background:var(--line)}
-section:last-of-type{padding-bottom:8px}section:last-of-type::before{display:none}
-.num{position:absolute;left:0;top:0;width:var(--nw);height:var(--nw);border-radius:50%;background:var(--paper);border:2px solid var(--acc);color:var(--acc);display:grid;place-items:center;font:700 .9rem/1 system-ui,sans-serif}
-button,a.btn{font:inherit;font-weight:600;background:var(--acc);color:var(--on);border:0;border-radius:10px;padding:11px 16px;cursor:pointer;text-decoration:none;display:inline-block}
-button:not(.eye),a.btn{box-shadow:0 3px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s,filter .15s,background .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:620px;margin:0 auto;padding:24px 14px 56px}
+@media (min-width:600px){main{padding:48px 20px 72px}body{font-size:16px}}
+h1,h2{font-family:var(--serif);letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(1.5rem,6vw,2rem)}h2{font-size:1.15rem}
+p{margin:.4em 0}.mut{color:var(--mut);font-size:.9rem}
+.hero{text-align:center;margin-bottom:20px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;margin:0 auto 12px}
+.lead{margin:.5em auto 0;max-width:46ch;color:var(--mut)}
+.note{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:16px 0 0;font-size:.9rem;color:var(--mut)}
+section{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+@media (min-width:600px){section{padding:22px}}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 .8rem/1 system-ui,sans-serif}
+button,a.btn{font:inherit;font-weight:600;background:var(--acc);color:var(--on);border:0;border-radius:10px;padding:12px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button:not(.eye),a.btn{box-shadow:0 2px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s,filter .15s,background .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+a.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc);box-shadow:none;padding:10.5px 16px}
 button.alt{background:var(--surf);color:var(--ink);border:1px solid var(--line);font-weight:500}
-button.alt:not(.eye){box-shadow:0 3px 0 var(--line)}
+button.alt:not(.eye){box-shadow:0 2px 0 var(--line)}
 button:not(.eye):hover,a.btn:hover{filter:brightness(1.1)}
-button:not(.eye):active,a.btn:active{transform:translateY(3px) scale(.97);box-shadow:0 0 0 transparent;filter:brightness(.92)}
-button.alt.sel{background:var(--acc);color:var(--on);border-color:var(--acc);outline:0}
+button:not(.eye):active,a.btn:active{transform:translateY(2px) scale(.98);box-shadow:none;filter:brightness(.92)}
+button.alt.sel{background:var(--acc);color:var(--on);border-color:var(--acc)}
 button.alt.sel[data-v="ok"],button.alt.sel[data-v="0"]{background:#15803d;color:#fff;border-color:#15803d}
 button.alt.sel[data-v="sus"],button.alt.sel[data-v="1"]{background:#c0261b;color:#fff;border-color:#c0261b}
 button:focus-visible,a.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-input{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink)}
+input{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
-.pwwrap{position:relative}#pwi{padding-right:46px}
+.pwwrap{position:relative;margin-top:10px}#pwi{padding-right:46px}
 .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;color:var(--mut);border:0;padding:8px;line-height:0;transition:transform .08s}
 .eye:active{transform:translateY(-50%) scale(.85)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;max-width:440px}
-.choice button{padding:10px 4px;font-size:.94rem;text-align:center;min-width:0;line-height:1.3}
-.block{display:block;width:100%;text-align:center;margin-top:8px}.row .block{margin-top:0}
-@media (min-width:521px){.block{display:inline-block;width:auto}}
+.row{margin-top:10px}
+.block{display:block;width:100%;text-align:center}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.choice button{padding:11px 6px;font-size:.94rem;text-align:center;min-width:0;line-height:1.3}
 .bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn);font-weight:600}
-.step{display:grid;grid-template-columns:18px 1fr;column-gap:12px;padding:16px 0;border-top:1px solid var(--line)}
-.step:first-child{border-top:0;padding-top:8px}
-.step p{margin:.2em 0 0}
-.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--mut);margin-top:5px;transition:background .15s,border-color .15s}
+.step{padding:14px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:4px}.step:last-child{padding-bottom:0}
+.sh{display:flex;align-items:center;gap:10px}
+.step p{margin:.3em 0 10px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--mut);transition:background .15s,border-color .15s}
 .step[data-s="ok"] .dot{background:#15803d;border-color:#15803d}
 .step[data-s="sus"] .dot{background:#c0261b;border-color:#c0261b}
-.prog{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
 .bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .25s}
 #pt{white-space:nowrap}
 #smo ul{list-style:none;padding:0;margin:14px 0 4px}#smo ul li{padding:10px 0;border-bottom:1px solid var(--line)}
 #smo ol{padding-left:20px}
-footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;font-size:.88rem;color:var(--mut)}
+footer{text-align:center;margin-top:22px;font-size:.85rem;color:var(--mut)}
 footer p{margin:.3em 0}footer a{color:var(--acc);font-weight:600}
 @media (prefers-reduced-motion:reduce){button,a.btn,.eye,.bar i,.dot{transition:none}}
 </style></head><body><main>
-<header class="hero"><span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h1>Google Account Safety Check</h1></header>
+<header class="hero"><span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h1>Google Account Safety Check</h1>
 <p class="lead">Check whether your Google account may be compromised, in four short steps.</p>
-<p class="note">A guide, not a detector. Only Google can see real login activity, so this tool can never prove an account is safe.</p>
-<section id="pw"><span class="num">1</span><h2>Password check</h2>
+<p class="note">A guide, not a detector. Only Google can see real login activity, so this tool can never prove an account is safe.</p></header>
+<section id="pw"><div class="ch"><span class="num">1</span><h2>Password check</h2></div>
 <p class="mut">Your password is hashed in your browser. Only the first 5 characters of the hash go to Pwned Passwords. The password itself never leaves your device.</p>
-<p class="mut"><strong>Stay safe:</strong> only use this check on the official link you trust, and never type passwords into sites you do not recognize. If unsure, test a password similar to yours instead of the exact one.</p>
+<p class="mut"><strong>Stay safe:</strong> use this check only on the official link, and never type passwords into sites you do not recognize. If unsure, test a similar password instead of your exact one.</p>
 <div class="pwwrap"><input type="password" id="pwi" autocomplete="off" placeholder="Type a password to test"><button type="button" id="eye" class="eye" aria-label="Show password"></button></div>
 <div class="row"><button id="pwb" class="block">Check password</button></div>
-<p id="pwr" aria-live="polite"></p></section><section id="br"><span class="num">2</span><h2>Email breach lookup</h2>
+<p id="pwr" aria-live="polite"></p></section><section id="br"><div class="ch"><span class="num">2</span><h2>Email breach lookup</h2></div>
 <p>Open the free Have I Been Pwned search and enter your Gmail address there. It lists known leaks your email appeared in.</p>
 <div class="row"><a class="btn block" href="https://haveibeenpwned.com" target="_blank" rel="noopener">Open Have I Been Pwned</a></div>
 <p class="mut">"Oh no, pwned" means your email is in at least one leak. Check each breach's data types: leaked passwords matter most. If you reused that password anywhere, change it. "Good news" only means no known leak, not that you are safe.</p>
 <p>What did it say?</p>
-<div class="choice" id="brc"><button class="alt" data-v="1">Found in breaches</button><button class="alt" data-v="0">No breaches found</button></div></section><section id="au"><span class="num">3</span><h2>Google account audit</h2>
+<div class="choice" id="brc"><button class="alt" data-v="1">Found in breaches</button><button class="alt" data-v="0">No breaches found</button></div></section><section id="au"><div class="ch"><span class="num">3</span><h2>Google account audit</h2></div>
 <p class="mut">Open each page in a new tab, look for anything you don't recognize, then mark what you saw.</p>
-<p class="mut"><strong>Checking more than one Google account?</strong> Every link opens your first signed-in account. Switch accounts from the profile icon at the top right first, or you will audit the wrong one.</p>
+<p class="mut"><strong>More than one Google account?</strong> Every link opens your first signed-in account. Switch accounts from the profile icon at the top right first.</p>
 <div class="prog"><div class="bar"><i id="pb"></i></div><span id="pt" class="mut">0 of 6 reviewed</span></div>
-<div id="steps"></div></section><section id="sm"><span class="num">4</span><h2>Summary and action plan</h2>
-<div class="row"><button id="smb">Show my summary</button></div>
+<div id="steps"></div></section><section id="sm"><div class="ch"><span class="num">4</span><h2>Summary and action plan</h2></div>
+<div class="row"><button id="smb" class="block">Show my summary</button></div>
 <div id="smo" aria-live="polite"></div></section>
 <footer>
 <p>Made by <strong>AshMade</strong>. <a href="https://github.com/AshTechHub/Google-Account-Safety-Check" target="_blank" rel="noopener">View the source code</a></p>
@@ -121,10 +120,10 @@ const STEPS=[
 ['2-step verification and passkeys','https://myaccount.google.com/signinoptions/two-step-verification','Make sure it is on, and that every listed phone, key or app is yours. Remove unknown methods.'],
 ['Recovery email and phone','https://myaccount.google.com/recovery/email','Hackers often swap these so they can take the account back later. Both must be yours.'],
 ['Third-party apps with access','https://myaccount.google.com/connections','Remove apps or sites you do not remember or no longer use.'],
-['Gmail forwarding, filters, delegates','https://mail.google.com/mail/u/0/#settings/fwdandpop','Gmail forwarding settings may not show on a phone, so use a computer, or open the link in your phone browser (not the Gmail app) and switch to Desktop site mode. Check Forwarding for unknown addresses. Then check the Filters tab for rules that forward or delete mail, and the Accounts tab for delegates.']];
+['Gmail forwarding, filters, delegates','https://mail.google.com/mail/u/0/#settings/fwdandpop','Best done on a computer, or in your phone browser (not the Gmail app) with Desktop site on. Check Forwarding for unknown addresses, then the Filters tab for rules that forward or delete mail, and the Accounts tab for delegates.']];
 STEPS.forEach((st,i)=>{
 const d=document.createElement('div');d.className='step';
-d.innerHTML='<span class="dot"></span><div><strong>'+st[0]+'</strong><p class="mut">'+st[2]+'</p><a class="btn block" href="'+st[1]+'" target="_blank" rel="noopener">Open page</a><div class="choice"><button class="alt" data-v="ok">Looks fine</button><button class="alt" data-v="sus">Looks suspicious</button></div></div>';
+d.innerHTML='<div class="sh"><span class="dot"></span><strong>'+st[0]+'</strong></div><p class="mut">'+st[2]+'</p><a class="btn block ghost" href="'+st[1]+'" target="_blank" rel="noopener">Open page</a><div class="choice"><button class="alt" data-v="ok">Looks fine</button><button class="alt" data-v="sus">Looks suspicious</button></div>';
 d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
 const off=state.steps[i]===b.dataset.v;if(off)delete state.steps[i];else state.steps[i]=b.dataset.v;
 d.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',!off&&x===b));d.dataset.s=off?'':b.dataset.v;upd()});
