@@ -132,7 +132,15 @@ details.why p:last-child,details.why ol:last-child,details.why ul:last-child{mar
 #smo ol{padding-left:1.25em}#smo li{margin:.45em 0;font-size:.92rem}
 .reset-wrap{margin-top:10px}
 section[hidden]{display:none}
-.printonly{display:none}.step a.btn.block+a.btn.block{margin-top:8px}
+.printonly{display:none}
+.choice.three{grid-template-columns:repeat(3,1fr);gap:6px}.choice.three button:last-child{grid-column:auto}
+.choice.three button{min-height:52px;padding:8px 4px;font-size:.84rem;line-height:1.2}
+.choice button.alt{border-color:color-mix(in srgb,var(--ink) 30%,var(--line))}
+.step a.btn:first-of-type{background:var(--acc);color:var(--on);border-color:var(--acc)}
+nav.stepper a.done b{color:var(--on)}
+.bar{background:color-mix(in srgb,var(--ink) 18%,transparent)}
+html{scroll-padding-top:calc(var(--navh,68px) + 56px)}
+@media (max-width:700px){nav.stepper{padding:5px 0;margin:2px 0 8px}nav.stepper b{width:22px;height:22px;font-size:.76rem}nav.stepper a{font-size:.7rem;gap:2px;padding:3px 2px}.prog{padding:6px 18px}.step{padding:12px 0}}.step a.btn.block+a.btn.block{margin-top:8px}
 a{color:var(--acc)}
 footer{text-align:center;margin-top:20px;color:var(--mut)}footer p{margin:.35em 0;font-size:.83rem}footer a{font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -385,7 +393,7 @@ const STEPS=[
   ['2-step verification & passkeys','https://myaccount.google.com/signinoptions/two-step-verification','Confirm 2FA is active and every listed phone, key, or app is yours.','Remove any unfamiliar factor immediately.'],
   ['Recovery email & phone','https://myaccount.google.com/recovery/email','Attackers often swap recovery contacts to regain access. Check both your recovery email and your recovery phone.','Restore your own email and phone number.',[['Open recovery phone','https://myaccount.google.com/signinoptions/rescuephone']]],
   ['Connected apps & sites','https://myaccount.google.com/connections','Spot third-party access you no longer recognize or need.','Select the entry and remove access.'],
-  ['Gmail forwarding & filters','https://mail.google.com/mail/#settings/fwdandpop','Best in desktop view. In Settings → See all settings, check Forwarding and POP/IMAP, Filters and Blocked Addresses, Accounts (Send mail as) and Grant access to your account (delegates). Also scroll to the bottom of your inbox and tap Details next to Last account activity.','Delete unknown forwarding addresses, auto-delete rules, or delegates.']
+  ['Gmail forwarding & filters','https://mail.google.com/mail/#settings/fwdandpop','Best in desktop view. Open Settings → See all settings, then go through the list below.','Delete unknown forwarding addresses, auto-delete rules, or delegates.',[],['Forwarding and POP/IMAP: no forwarding address you don\'t know','Filters and Blocked Addresses: no rule that deletes or forwards mail','Accounts: no unknown "Send mail as" address','Grant access to your account: no unknown delegates','Bottom of your inbox: tap Details next to Last account activity']]
 ];
 const NORMAL=[
   'Your own recent logins are normal; unknown regions or devices warrant action.',
@@ -399,7 +407,7 @@ const NORMAL=[
 STEPS.forEach((st,i)=>{
   const d=document.createElement('div');
   d.className='step';
-  d.innerHTML='<div class="sh"><i>'+(i+1)+'</i><span>'+st[0]+'</span></div><p class="mut small">'+st[2]+'</p><a class="btn block ghost" href="'+st[1]+'" target="_blank" rel="noopener noreferrer">Open page</a>'+(st[4]||[]).map(x=>'<a class="btn block ghost" href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>').join('')+'<p class="q">Status</p><div class="choice three" role="group" aria-label="'+st[0]+' status"><button type="button" class="alt g" data-v="ok" aria-pressed="false">Looks fine</button><button type="button" class="alt r" data-v="sus" aria-pressed="false">Something wrong</button><button type="button" class="alt u" data-v="unsure" aria-pressed="false">Not sure</button></div><div class="tip"><strong>Action:</strong> '+st[3]+'</div><div class="tip help"><strong>Guidance:</strong> '+NORMAL[i]+'</div>';
+  d.innerHTML='<div class="sh"><i>'+(i+1)+'</i><span>'+st[0]+'</span></div><p class="mut small">'+st[2]+'</p><a class="btn block ghost" href="'+st[1]+'" target="_blank" rel="noopener noreferrer">Open page</a>'+(st[4]||[]).map(x=>'<a class="btn block ghost" href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>').join('')+(st[5]?'<details class="why"><summary>What to check</summary><ul>'+st[5].map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'')+'<p class="q">Status</p><div class="choice three" role="group" aria-label="'+st[0]+' status"><button type="button" class="alt g" data-v="ok" aria-pressed="false">Looks fine</button><button type="button" class="alt r" data-v="sus" aria-pressed="false">Something wrong</button><button type="button" class="alt u" data-v="unsure" aria-pressed="false">Not sure</button></div><div class="tip"><strong>Action:</strong> '+st[3]+'</div><div class="tip help"><strong>Guidance:</strong> '+NORMAL[i]+'</div>';
   d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const off=state.steps[i]===b.dataset.v;
     if(off)delete state.steps[i];
@@ -408,6 +416,7 @@ STEPS.forEach((st,i)=>{
     d.dataset.s=off?'':b.dataset.v;
     d.querySelector('.sh i').textContent=off?i+1:b.dataset.v==='ok'?'✓':b.dataset.v==='sus'?'!':'?';
     upd();
+    if(!off&&b.dataset.v==='ok'){const nx=d.nextElementSibling;if(nx&&nx.classList.contains('step'))setTimeout(()=>nx.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}),250)}
   });
   $('steps').appendChild(d);
 });
