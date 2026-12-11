@@ -81,7 +81,7 @@ footer{text-align:center;margin-top:22px;color:var(--mut)}footer p{margin:.4em 0
 <nav class="stepper" id="nav" aria-label="Your progress"><a href="#pw"><b>1</b>Password</a><a href="#br"><b>2</b>Email</a><a href="#au"><b>3</b>Account</a><a href="#sm"><b>4</b>Results</a></nav>
 
 <section id="pw"><div class="ch"><span class="num">1</span><h2>Is your password safe?</h2></div>
-<p>We check if your password has appeared in a known data leak. Your password is scrambled on your own device first, so it is never sent to us or anyone else.</p>
+<p><strong>Why this matters:</strong> when a website gets hacked, criminals publish the passwords they steal and try them on other accounts, like Google. If yours is on their list, it is easy for them to get in.</p><p><strong>What happens when you press the button:</strong> we ask a public list of stolen passwords whether yours is on it. Your password itself never leaves your device. Only a small scrambled fragment is sent, and it cannot reveal your password. We do not store anything.</p>
 <p class="mut small"><strong>Tip:</strong> only use this on the official address shown at the bottom of the page. If you would rather not type your real password, test a similar one.</p>
 <label for="pwi">Type your password</label>
 <div class="pwwrap"><input type="password" id="pwi" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="eye" class="eye" aria-label="Show password"></button></div>
@@ -90,15 +90,15 @@ footer{text-align:center;margin-top:22px;color:var(--mut)}footer p{margin:.4em 0
 <a class="next" href="#br">Next: check your email →</a></section>
 
 <section id="br"><div class="ch"><span class="num">2</span><h2>Has your email been leaked?</h2></div>
-<p>Have I Been Pwned is a free, well-known website. Open it, type your Gmail address, and it shows any known leaks that included your email.</p>
+<p><strong>Why this matters:</strong> when a website is hacked, email addresses leak too. That is how scam emails and break-in attempts find you. This does not mean Google was hacked, it means another website lost your details.</p><p><strong>What to do:</strong> Have I Been Pwned is a free, well-known website. Open it, type your Gmail address, and it lists any known leaks that included it.</p>
 <div class="row"><a class="btn block" href="https://haveibeenpwned.com" target="_blank" rel="noopener">Open Have I Been Pwned (new tab)</a></div>
-<p class="mut small">Come back to this page when you are done. A red "Oh no — pwned!" means your email was in a leak. A green "Good news" means no known leak. That is a good sign, but not a guarantee.</p>
-<p class="q">What did the website say?</p>
-<div class="choice" id="brc"><button class="alt r" data-v="1">Oh no, pwned</button><button class="alt g" data-v="0">Good news, no leaks</button></div>
+<p class="mut small">Come back to this page when you are done. A red "Oh no — pwned!" means your email was in a leak. A green "Good news — no pwnage found!" means no known leak. That is a good sign, but not a guarantee. "Pwned" simply means "was in a leak".</p>
+<p class="q">What did the website say?</p><p class="mut small">We cannot see that website, so tell us what it showed. We will include it in your results.</p>
+<div class="choice" id="brc"><button class="alt r" data-v="1">Red: Oh no, pwned</button><button class="alt g" data-v="0">Green: Good news</button></div>
 <a class="next" href="#au">Next: check your account →</a></section>
 
 <section id="au"><div class="ch"><span class="num">3</span><h2>Look for signs of a break-in</h2></div>
-<p>Open each page below, look for anything you do not recognize, then come back and tell us what you saw.</p>
+<p><strong>Why this matters:</strong> if someone has broken into your account, these Google pages are where they leave traces, like unknown devices or secret email forwarding. Only you can tell if something looks unfamiliar.</p><p>Open each page, look for anything you do not recognize, then come back and tell us what you saw.</p>
 <p class="mut small"><strong>Several Google accounts?</strong> Links open your first signed-in account. Switch accounts using your profile picture (top right) before you start.</p>
 <div class="prog"><div class="bar"><i id="pb"></i></div><span id="pt">0 of 6 done</span></div>
 <div id="steps"></div>
@@ -124,7 +124,7 @@ $('eye').innerHTML=EYE;
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button,a.btn')&&navigator.vibrate)try{navigator.vibrate(12)}catch(_){}});
 $('eye').onclick=()=>{const i=$('pwi'),s=i.type==='password';i.type=s?'text':'password';$('eye').innerHTML=s?EYEOFF:EYE;$('eye').setAttribute('aria-label',s?'Hide password':'Show password')};
 async function sha1(t){const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
-function say(c,t){const o=$('pwr');o.className='msg '+c;o.textContent=t}
+function say(c,t){const o=$('pwr');o.className='msg '+c;o.innerHTML=t}
 $('pwb').onclick=async()=>{
 const v=$('pwi').value;
 if(!v){say('wait','Please type a password first.');return}
@@ -136,8 +136,8 @@ if(!r.ok)throw 0;
 let n=0;
 for(const l of (await r.text()).split('\n')){const[x,c]=l.trim().split(':');if(x===suf)n=+c}
 state.pw=n;
-if(n>0)say('bad','Not safe. This password was found in leaks '+n.toLocaleString()+' times. Please stop using it everywhere and choose a new one.');
-else say('ok','Good news: not found in known leaks. For best safety, use a long password (3 or 4 random words) that you use nowhere else.');
+if(n>0)say('bad','<strong>Not safe.</strong> This password was found in leaks '+n.toLocaleString()+' times, so criminals already know it. <strong>What to do:</strong> stop using it on every site, and <a href="https://myaccount.google.com/signinoptions/password" target="_blank" rel="noopener">change your Google password now</a>.');
+else say('ok','<strong>Good news:</strong> this password is not on the known leak lists. That does not prove it is strong. For best safety, use a long password (3 or 4 random words) that you use on no other site.');
 }catch(e){say('bad','We could not reach the password service. Please check your internet and try again.')}
 $('pwi').value='';nav()};
 $('pwi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('pwb').click()}});
