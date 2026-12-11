@@ -1,7 +1,17 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Google Account Safety Check</title>
+<title>Google Account Safety Check — Free Guided Security Audit</title>
+<meta name="description" content="A free, private, 10-minute step-by-step guide to check if your Google account is safe—nothing you type is ever saved or sent.">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1420" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Is my Google account safe?">
+<meta property="og:description" content="Four quick, private steps to spot signs that someone else may have accessed your Google account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ashtechhub.github.io/Google-Account-Safety-Check/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233d4fd1'%3E%3Cpath d='M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.5 13.5L7 12l1.41-1.41L10.5 12.67l5.09-5.09L17 9l-6.5 6.5z'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light dark;--paper:#f4f6fa;--surf:#fff;--ink:#14181f;--mut:#4f5968;--line:#d5dbe5;--acc:#3d4fd1;--on:#fff;--bad:#b42318;--badbg:#fdeceb;--ok:#157f3b;--okbg:#e8f6ed;--warn:#9a4a05;--warnbg:#fff4e0;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
 @media (prefers-color-scheme:dark){:root{--paper:#0f1420;--surf:#171d2b;--ink:#e8ecf4;--mut:#a7b0c0;--line:#2e374c;--acc:#8c9bff;--on:#0f1420;--bad:#ff8b81;--badbg:#3a1d21;--ok:#5fd68a;--okbg:#14301f;--warn:#fbbf24;--warnbg:#38290d}}
@@ -19,28 +29,31 @@ p{margin:.5em 0}.mut{color:var(--mut)}.small{font-size:.9rem}
 .note{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:14px;text-align:left}
 nav.stepper{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--paper);padding:10px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
 nav.stepper a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mut);font-size:.78rem;font-weight:600;text-align:center;line-height:1.2;padding:4px 2px;border-radius:10px}
-nav.stepper b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--surf);color:var(--ink);font-size:.9rem}
+nav.stepper b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--surf);color:var(--ink);font-size:.9rem;transition:background .15s,border-color .15s,color .15s}
 nav.stepper a.cur b{border-color:var(--acc);color:var(--acc)}
 nav.stepper a.done b{background:var(--ok);border-color:var(--ok);color:#fff}
 nav.stepper a.cur{color:var(--ink)}
+nav.stepper a.view{background:color-mix(in srgb,var(--acc) 10%,transparent)}
 section{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px}
 @media (min-width:700px){section{padding:26px}}
 .ch{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font:700 .95rem/1 system-ui,sans-serif}
 button,a.btn{font:inherit;font-weight:600;background:var(--acc);color:var(--on);border:2px solid var(--acc);border-radius:12px;padding:12px 16px;min-height:50px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .08s,filter .15s}
 a.btn.ghost{background:transparent;color:var(--acc)}
-a.next{display:block;margin-top:16px;text-align:center;font-weight:600;color:var(--acc);padding:12px}
+a.next{display:block;margin-top:16px;text-align:center;font-weight:600;color:var(--acc);padding:12px;border-radius:10px}
 button.alt{background:var(--surf);color:var(--ink);border:2px solid var(--line);font-weight:500}
 button:hover,a.btn:hover{filter:brightness(1.08)}
 button:active,a.btn:active{transform:scale(.98)}
 button.alt.sel{color:#fff;border-color:var(--acc);background:var(--acc);font-weight:700}
 button.alt.sel.g{background:#15803d;border-color:#15803d}button.alt.sel.r{background:#c0261b;border-color:#c0261b}
-:is(button,a,input):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:is(button,a,input,summary):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 label{display:block;font-weight:600;margin-top:12px}
 input{width:100%;font:inherit;font-size:16px;min-height:50px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
 .pwwrap{position:relative;margin-top:6px}#pwi{padding-right:54px}
 .eye{position:absolute;right:2px;top:2px;width:46px;min-height:46px;padding:0;background:none;border:0;color:var(--mut);border-radius:10px}
 .row{margin-top:12px}.block{display:flex;width:100%}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media (max-width:440px){.actions{grid-template-columns:1fr}}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 @media (max-width:360px){.choice{grid-template-columns:1fr}}
 .q{font-weight:600;margin:14px 0 0}
@@ -57,7 +70,7 @@ input{width:100%;font:inherit;font-size:16px;min-height:50px;padding:12px;border
 .prog{position:sticky;top:var(--navh,76px);z-index:9;display:flex;align-items:center;gap:12px;margin:12px -18px 4px;padding:10px 18px;background:var(--surf);border-bottom:1px solid var(--line);box-shadow:0 4px 8px -6px rgba(0,0,0,.35)}@media (min-width:700px){.prog{margin:12px -26px 4px;padding:10px 26px}}
 .bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
-#pt{white-space:nowrap;font-weight:600}
+#pt{white-space:nowrap;font-weight:600;font-size:.92rem}
 .verdict{display:flex;gap:14px;align-items:center;border-radius:14px;padding:16px;margin-top:14px;border:2px solid}
 .verdict .big{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;font-weight:800;color:#fff}
 .verdict h3{margin:0;font-size:1.2rem}.verdict p{margin:.2em 0 0}
@@ -67,141 +80,385 @@ input{width:100%;font:inherit;font-size:16px;min-height:50px;padding:12px;border
 .res{list-style:none;padding:0;margin:14px 0 0}
 .res li{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .res li:last-child{border:0}
-.res .tag{flex:none;min-width:5.6em;font-weight:700}
+.res .tag{flex:none;min-width:5.8em;font-weight:700}
 .res .ok{color:var(--ok)}.res .bad{color:var(--bad)}.res .warn{color:var(--warn)}
 #smo ol{padding-left:1.3em}#smo li{margin:.5em 0}
-details.why{margin:10px 0;border:2px solid var(--acc);border-radius:12px;background:var(--paper);padding:0 14px}details.why summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;color:var(--acc);cursor:pointer;list-style:none}details.why summary::-webkit-details-marker{display:none}details.why summary::after{content:"Tap to open \25BE";flex:none;font-size:.8rem;font-weight:700;border:1.5px solid var(--acc);border-radius:99px;padding:3px 10px;white-space:nowrap}details.why[open] summary::after{content:"Tap to close \25B4"}details.why[open] summary{border-bottom:1px solid var(--line);margin-bottom:6px}details.why p:last-child,details.why ol:last-child{margin-bottom:12px}
+details.why{margin:10px 0;border:2px solid var(--acc);border-radius:12px;background:var(--paper);padding:0 14px}details.why summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;color:var(--acc);cursor:pointer;list-style:none}details.why summary::-webkit-details-marker{display:none}details.why summary::after{content:"Tap to open \25BE";flex:none;font-size:.8rem;font-weight:700;border:1.5px solid var(--acc);border-radius:99px;padding:3px 10px;white-space:nowrap}details.why[open] summary::after{content:"Tap to close \25B4"}details.why[open] summary{border-bottom:1px solid var(--line);margin-bottom:6px}details.why p:last-child,details.why ol:last-child,details.why ul:last-child{margin-bottom:12px}
 a{color:var(--acc)}
 footer{text-align:center;margin-top:22px;color:var(--mut)}footer p{margin:.4em 0;font-size:.88rem}footer a{font-weight:600}
+.reset-wrap{margin-top:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{nav.stepper,.btn,button,a.next,.hero .note{display:none!important}body{background:#fff;color:#000}section{border:0;padding:0}}
-</style></head><body><main>
-<header class="hero"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h1>Is my Google account safe?</h1>
-<p class="lead">Four quick steps, about 10 minutes. We will help you spot signs that someone else may have got into your account.</p>
-<p class="note"><strong>Good to know:</strong> this is a guide, not a scanner. Only Google can see who really signed in, so we can never promise an account is 100% safe. Nothing you type here is saved.</p><div class="seg" role="group" aria-label="Who is this check for?"><button type="button" class="alt sel" aria-pressed="true" data-m="me">For me</button><button type="button" class="alt" aria-pressed="false" data-m="ot">For someone I am helping</button></div><p class="ot note"><strong>Helping someone?</strong> Sit with them, on their own phone or computer signed in to their account. Let them type their own password. Never ask for their password or the 6-digit codes sent to their phone.</p><button type="button" class="panic" id="panic" aria-expanded="false" aria-controls="sos">I think my account is hacked right now</button></header><section id="sos" hidden><div class="ch"><h2>If your account is hacked right now</h2></div><p>Do these in order, on a phone or computer you trust. Each link opens in a new tab.</p><ol><li><a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener">Cannot sign in? Start account recovery</a></li><li><a href="https://myaccount.google.com/signinoptions/password" target="_blank" rel="noopener">Change your Google password</a> to a new, long one you use nowhere else.</li><li><a href="https://myaccount.google.com/device-activity" target="_blank" rel="noopener">Sign out of every device</a> you do not recognize.</li><li><a href="https://myaccount.google.com/recovery/email" target="_blank" rel="noopener">Check your recovery email and phone</a>. Both must be yours.</li><li><a href="https://myaccount.google.com/signinoptions/two-step-verification" target="_blank" rel="noopener">Turn on 2-step verification</a>.</li><li>Change the same password on any other site, and warn your contacts if odd messages were sent from your account.</li></ol><p class="mut small">When you are done, come back and do the full check below.</p><button type="button" class="alt block" id="sosx">Close these steps</button></section>
-<nav class="stepper" id="nav" aria-label="Your progress"><a href="#pw"><b>1</b>Password</a><a href="#br"><b>2</b>Email</a><a href="#au"><b>3</b>Account</a><a href="#sm"><b>4</b>Results</a></nav>
+@media print{nav.stepper,.btn,button,a.next,.hero .note,.prog,.actions,.reset-wrap{display:none!important}body{background:#fff;color:#000}section{border:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+  <h1>Is my Google account safe?</h1>
+  <p class="lead">Four quick steps, about 10 minutes. We will help you spot signs that someone else may have got into your account.</p>
+  <p class="note"><strong>Good to know:</strong> this is a guide, not a scanner. Only Google can see who really signed in, so we can never promise an account is 100% safe. Nothing you type here is saved.</p>
+  <div class="seg" role="group" aria-label="Who is this check for?">
+    <button type="button" class="alt sel" aria-pressed="true" data-m="me">For me</button>
+    <button type="button" class="alt" aria-pressed="false" data-m="ot">For someone I am helping</button>
+  </div>
+  <p class="ot note"><strong>Helping someone?</strong> Sit with them, on their own phone or computer signed in to their account. Let them type their own password. Never ask for their password or the 6-digit codes sent to their phone.</p>
+  <button type="button" class="panic" id="panic" aria-expanded="false" aria-controls="sos">I think my account is hacked right now</button>
+</header>
 
-<section id="pw"><div class="ch"><span class="num">1</span><h2>Is your password safe?</h2></div>
-<p>We check whether your password is on lists of stolen passwords. It takes a few seconds.</p><details class="why"><summary>Why this matters, and what happens when you press</summary><p><strong>Why:</strong> when a website gets hacked, criminals publish the passwords they steal and try them on other accounts, like Google.</p><p><strong>What happens:</strong> your password never leaves your device. Only a small scrambled fragment is sent, and it cannot reveal your password. We store nothing.</p></details>
-<p class="mut small"><strong>Tip:</strong> only use this on the official address shown at the bottom of the page. If you would rather not type your real password, test a similar one.</p>
-<label for="pwi">Type your password</label>
-<div class="pwwrap"><input type="password" id="pwi" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="eye" class="eye" aria-label="Show password"></button></div>
-<div class="row"><button id="pwb" class="block">Check my password</button></div>
-<div id="pwr" class="msg" aria-live="polite"></div>
-<a class="next" href="#br">Next: check your email →</a></section>
+<section id="sos" hidden>
+  <div class="ch"><h2>If your account is hacked right now</h2></div>
+  <p>Do these in order, on a phone or computer you trust. Each link opens in a new tab.</p>
+  <ol>
+    <li><a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener noreferrer">Cannot sign in? Start account recovery</a></li>
+    <li><a href="https://myaccount.google.com/signinoptions/password" target="_blank" rel="noopener noreferrer">Change your Google password</a> to a new, long one you use nowhere else.</li>
+    <li><a href="https://myaccount.google.com/device-activity" target="_blank" rel="noopener noreferrer">Sign out of every device</a> you do not recognize.</li>
+    <li><a href="https://myaccount.google.com/recovery/email" target="_blank" rel="noopener noreferrer">Check your recovery email and phone</a>. Both must be yours.</li>
+    <li><a href="https://myaccount.google.com/signinoptions/two-step-verification" target="_blank" rel="noopener noreferrer">Turn on 2-step verification or a passkey</a> and save new backup codes.</li>
+    <li>Change the same password on any other site, and warn your contacts if odd messages were sent from your account.</li>
+  </ol>
+  <p class="mut small">When you are done, come back and do the full check below.</p>
+  <button type="button" class="alt block" id="sosx">Close these steps</button>
+</section>
 
-<section id="br"><div class="ch"><span class="num">2</span><h2>Has your email been leaked?</h2></div>
-<details class="why"><summary>Why this matters</summary><p>When a website is hacked, email addresses leak too, and that is how scam emails and break-in attempts find you. It does not mean Google was hacked, it means another website lost your details.</p></details><p>Open the free Have I Been Pwned website, type your Gmail address, and see if it lists any leaks.</p>
-<div class="row"><a class="btn block" href="https://haveibeenpwned.com" target="_blank" rel="noopener">Open Have I Been Pwned (new tab)</a></div>
-<p class="mut small">Come back to this page when you are done. A red "Oh no — pwned!" means your email was in a leak. A green "Good news — no pwnage found!" means no known leak. That is a good sign, but not a guarantee. "Pwned" simply means "was in a leak".</p>
-<p class="q">What did the website say?</p><p class="mut small">We cannot see that website, so tell us what it showed. We will include it in your results.</p>
-<div class="choice" id="brc"><button class="alt r" data-v="1">Red: Oh no, pwned</button><button class="alt g" data-v="0">Green: Good news</button></div>
-<a class="next" href="#au">Next: check your account →</a></section>
+<nav class="stepper" id="nav" aria-label="Your progress">
+  <a href="#pw" data-label="Password"><b>1</b>Password</a>
+  <a href="#br" data-label="Email"><b>2</b>Email</a>
+  <a href="#au" data-label="Account"><b>3</b>Account</a>
+  <a href="#sm" data-label="Results"><b>4</b>Results</a>
+</nav>
 
-<section id="au"><div class="ch"><span class="num">3</span><h2>Look for signs of a break-in</h2></div>
-<details class="why"><summary>Why this matters</summary><p>If someone has broken into your account, these Google pages are where they leave traces, like unknown devices or secret email forwarding. Only you can tell what looks unfamiliar.</p></details><p>Open each page, look for anything you do not recognize, then come back and tell us what you saw.</p><p class="mut small">Short on time? Google's own <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener">Security Checkup</a> covers much of this in one place.</p>
-<p class="ot small">Ask them to open each page and tell you what they see. Do not change anything without asking them first.</p><p class="mut small"><strong>Several Google accounts?</strong> Links open your first signed-in account. Switch accounts using your profile picture (top right) before you start.</p>
-<div class="prog"><div class="bar"><i id="pb"></i></div><span id="pt">0 of 6 done</span></div>
-<div id="steps"></div>
-<a class="next" href="#sm">Next: see your results →</a></section>
+<section id="pw" data-step="pw">
+  <div class="ch"><span class="num">1</span><h2>Is your password safe?</h2></div>
+  <p>We check whether your password is on lists of stolen passwords. It takes a few seconds.</p>
+  <details class="why">
+    <summary>Why this matters, and what happens when you press</summary>
+    <p><strong>Why:</strong> when a website gets hacked, criminals publish the passwords they steal and try them on other accounts, like Google.</p>
+    <p><strong>What happens:</strong> your password never leaves your device. Only a tiny 5-character scrambled prefix is sent, and it cannot reveal your password. We store nothing.</p>
+  </details>
+  <p class="mut small"><strong>Tip:</strong> only use this on the official address shown at the bottom of the page. If you would rather not type your real password, test a similar one.</p>
+  <label for="pwi">Type your password</label>
+  <div class="pwwrap">
+    <input type="password" id="pwi" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+    <button type="button" id="eye" class="eye" aria-label="Show password"></button>
+  </div>
+  <div class="row"><button type="button" id="pwb" class="block">Check my password</button></div>
+  <div id="pwr" class="msg" aria-live="polite"></div>
+  <a class="next" href="#br">Next: check your email →</a>
+</section>
 
-<section id="sm"><div class="ch"><span class="num">4</span><h2>Your results</h2></div>
-<p>Tap the button to see how you did and what to do next. You can change earlier answers and tap it again.</p>
-<div class="row"><button id="smb" class="block">Show my results</button></div>
-<div id="smo" aria-live="polite"></div></section>
+<section id="br" data-step="br">
+  <div class="ch"><span class="num">2</span><h2>Has your email been leaked?</h2></div>
+  <details class="why">
+    <summary>Why this matters</summary>
+    <p>When a website is hacked, email addresses leak too, and that is how scam emails and break-in attempts find you. It does not mean Google was hacked, it means another website lost your details.</p>
+  </details>
+  <p>Open the free Have I Been Pwned website, type your Gmail address, and see if it lists any leaks.</p>
+  <div class="row"><a class="btn block" href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">Open Have I Been Pwned (new tab)</a></div>
+  <p class="mut small">Come back to this page when you are done. A red "Oh no — pwned!" means your email was in a leak. A green "Good news — no pwnage found!" means no known leak (a good sign, though smaller private leaks may not be listed). "Pwned" simply means "was in a leak".</p>
+  <p class="q">What did the website say?</p>
+  <p class="mut small">We cannot see that website, so tell us what it showed. We will include it in your results.</p>
+  <div class="choice" id="brc" role="group" aria-label="Email leak result">
+    <button type="button" class="alt r" data-v="1" aria-pressed="false">Red: Oh no, pwned</button>
+    <button type="button" class="alt g" data-v="0" aria-pressed="false">Green: Good news</button>
+  </div>
+  <a class="next" href="#au">Next: check your account →</a>
+</section>
 
-<section id="tips"><div class="ch"><h2>Stay safe in future</h2></div><p class="mut">Three short guides. Tap one to open it.</p>
-<details class="why"><summary>How to spot scam messages</summary><ul><li>Real companies never ask for your password or the 6-digit code sent to your phone. Never share either.</li><li>Be careful with urgent threats, like "act within 24 hours or lose your account".</li><li>Do not tap links in messages you did not expect. Open the app or website yourself instead.</li><li>Check the sender's real address, not just the name shown.</li><li>If unsure, ask someone you trust before you reply.</li></ul></details>
-<details class="why"><summary>How to turn on 2-step verification</summary><p>It means a stolen password alone is not enough to get in.</p><ol><li>Open <a href="https://myaccount.google.com/signinoptions/two-step-verification" target="_blank" rel="noopener">2-step verification</a> and sign in.</li><li>Tap "Turn on 2-Step Verification" and follow the prompts.</li><li>Choose your own phone as the second step. Google will ask you to confirm on it when you sign in somewhere new.</li></ol></details>
-<details class="why"><summary>Easy way to have strong passwords</summary><p>A password manager creates long, different passwords and remembers them, so you only remember one. Chrome and Android have a free one built in.</p><p><a href="https://passwords.google.com" target="_blank" rel="noopener">Open Google Password Manager</a> to see saved passwords and get warnings about weak or leaked ones.</p></details></section>
+<section id="au" data-step="au">
+  <div class="ch"><span class="num">3</span><h2>Look for signs of a break-in</h2></div>
+  <details class="why">
+    <summary>Why this matters</summary>
+    <p>If someone has broken into your account, these Google pages are where they leave traces, like unknown devices or secret email forwarding. Only you can tell what looks unfamiliar.</p>
+  </details>
+  <p>Open each page, look for anything you do not recognize, then come back and tell us what you saw.</p>
+  <p class="mut small">Short on time? Google's own <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Security Checkup</a> covers much of this in one place.</p>
+  <p class="ot small">Ask them to open each page and tell you what they see. Do not change anything without asking them first.</p>
+  <p class="mut small"><strong>Several Google accounts?</strong> Links open your first signed-in account. Switch accounts using your profile picture (top right) before you start.</p>
+  <div class="prog" aria-live="polite"><div class="bar"><i id="pb"></i></div><span id="pt">0 of 6 checked</span></div>
+  <div id="steps"></div>
+  <a class="next" href="#sm">Next: see your results →</a>
+</section>
+
+<section id="sm" data-step="sm">
+  <div class="ch"><span class="num">4</span><h2>Your results</h2></div>
+  <p>Tap the button to see how you did and what to do next. You can change earlier answers and tap it again.</p>
+  <div class="row"><button type="button" id="smb" class="block">Show my results</button></div>
+  <div id="smo" aria-live="polite"></div>
+  <div class="reset-wrap"><button type="button" id="rst" class="alt block">Reset all answers</button></div>
+</section>
+
+<section id="tips">
+  <div class="ch"><h2>Stay safe in future</h2></div>
+  <p class="mut">Three short guides. Tap one to open it.</p>
+  <details class="why">
+    <summary>How to spot scam messages</summary>
+    <ul>
+      <li>Real companies never ask for your password or the 6-digit code sent to your phone. Never share either.</li>
+      <li>Be careful with urgent threats, like "act within 24 hours or lose your account".</li>
+      <li>Do not tap links in messages you did not expect. Open the app or website yourself instead.</li>
+      <li>Check the sender's real address, not just the name shown.</li>
+      <li>If unsure, ask someone you trust before you reply.</li>
+    </ul>
+  </details>
+  <details class="why">
+    <summary>How to turn on 2-step verification or passkeys</summary>
+    <p>It means a stolen password alone is not enough to get in.</p>
+    <ol>
+      <li>Open <a href="https://myaccount.google.com/signinoptions/two-step-verification" target="_blank" rel="noopener noreferrer">2-step verification</a> and sign in.</li>
+      <li>Tap "Turn on 2-Step Verification" and follow the prompts.</li>
+      <li>Choose your own phone or a passkey (fingerprint/face lock) as the second step, and save your backup codes somewhere safe.</li>
+    </ol>
+  </details>
+  <details class="why">
+    <summary>Easy way to have strong passwords</summary>
+    <p>A password manager creates long, different passwords and remembers them, so you only remember one. Chrome and Android have a free one built in.</p>
+    <p><a href="https://passwords.google.com" target="_blank" rel="noopener noreferrer">Open Google Password Manager</a> to see saved passwords and get warnings about weak or leaked ones.</p>
+  </details>
+</section>
 
 <footer>
-<p>Made by <strong>AshMade</strong>. <a href="https://github.com/AshTechHub/Google-Account-Safety-Check" target="_blank" rel="noopener">View the source code</a></p>
-<p>Official address: <strong>ashtechhub.github.io/Google-Account-Safety-Check</strong>. If the address bar shows something different, it is not the original.</p>
-<p>Independent project, not affiliated with Google or Have I Been Pwned.</p>
+  <p>Made by <strong>AshMade</strong>. <a href="https://github.com/AshTechHub/Google-Account-Safety-Check" target="_blank" rel="noopener noreferrer">View the source code</a></p>
+  <p>Official address: <strong>ashtechhub.github.io/Google-Account-Safety-Check</strong>. If the address bar shows something different, it is not the original.</p>
+  <p>Independent project, not affiliated with Google or Have I Been Pwned.</p>
 </footer>
 </main>
+
 <script>
-const state={pw:null,breach:null,steps:{},shown:false};
+const state={pw:null,pwErr:false,breach:null,steps:{},shown:false};
 const $=id=>document.getElementById(id);
 const EYE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYEOFF='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 $('eye').innerHTML=EYE;
-const sosT=o=>{const s=$('sos'),b=$('panic');s.hidden=!o;b.textContent=o?'Close the emergency steps':'I think my account is hacked right now';b.setAttribute('aria-expanded',o);if(o)s.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'})};
-$('panic').onclick=()=>sosT($('sos').hidden);$('sosx').onclick=()=>sosT(false);
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button,a.btn')&&navigator.vibrate)try{navigator.vibrate(12)}catch(_){}});
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.body.classList.toggle('helper',b.dataset.m==='ot');document.querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)})});
-$('eye').onclick=()=>{const i=$('pwi'),s=i.type==='password';i.type=s?'text':'password';$('eye').innerHTML=s?EYEOFF:EYE;$('eye').setAttribute('aria-label',s?'Hide password':'Show password')};
-async function sha1(t){const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
+
+const sosT=o=>{
+  const s=$('sos'),b=$('panic');
+  s.hidden=!o;
+  b.textContent=o?'Close the emergency steps':'I think my account is hacked right now';
+  b.setAttribute('aria-expanded',String(o));
+  if(o)s.scrollIntoView({behavior:'smooth',block:'start'});
+  else window.scrollTo({top:0,behavior:'smooth'});
+};
+$('panic').onclick=()=>sosT($('sos').hidden);
+$('sosx').onclick=()=>sosT(false);
+
+document.addEventListener('click',e=>{
+  if(e.target.closest&&e.target.closest('button,a.btn')&&navigator.vibrate){
+    try{navigator.vibrate(12)}catch(_){}
+  }
+});
+
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  document.body.classList.toggle('helper',b.dataset.m==='ot');
+  document.querySelectorAll('.seg button').forEach(x=>{
+    const on=x===b;
+    x.classList.toggle('sel',on);
+    x.setAttribute('aria-pressed',String(on));
+  });
+});
+
+$('eye').onclick=()=>{
+  const i=$('pwi'),s=i.type==='password';
+  i.type=s?'text':'password';
+  $('eye').innerHTML=s?EYEOFF:EYE;
+  $('eye').setAttribute('aria-label',s?'Hide password':'Show password');
+};
+
+async function sha1(t){
+  const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(t));
+  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+}
 function say(c,t){const o=$('pwr');o.className='msg '+c;o.innerHTML=t}
+
 $('pwb').onclick=async()=>{
-const v=$('pwi').value;
-if(!v){say('wait','Please type a password first.');return}
-say('wait','Checking...');
-try{
-const h=await sha1(v),pre=h.slice(0,5),suf=h.slice(5);
-const r=await fetch('https://api.pwnedpasswords.com/range/'+pre,{headers:{'Add-Padding':'true'}});
-if(!r.ok)throw 0;
-let n=0;
-for(const l of (await r.text()).split('\n')){const[x,c]=l.trim().split(':');if(x===suf)n=+c}
-state.pw=n;
-if(n>0)say('bad','<strong>Not safe.</strong> This password was found in leaks '+n.toLocaleString()+' times, so criminals already know it. <strong>What to do:</strong> stop using it on every site, and <a href="https://myaccount.google.com/signinoptions/password" target="_blank" rel="noopener">change your Google password now</a>.');
-else say('ok','<strong>Good news:</strong> this password is not on the known leak lists. That does not prove it is strong. For best safety, use a long password (3 or 4 random words) that you use on no other site.');
-}catch(e){say('bad','We could not reach the password service. Please check your internet and try again.')}
-$('pwi').value='';nav()};
+  const v=$('pwi').value;
+  if(!v){say('wait','Please type a password first.');return}
+  say('wait','Checking...');
+  state.pwErr=false;
+  try{
+    const h=await sha1(v),pre=h.slice(0,5),suf=h.slice(5);
+    const r=await fetch('https://api.pwnedpasswords.com/range/'+pre,{headers:{'Add-Padding':'true'}});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    let n=0;
+    for(const l of(await r.text()).split('\n')){
+      const[x,c]=l.trim().split(':');
+      if(x===suf)n=+c;
+    }
+    state.pw=n;
+    if(n>0)say('bad','<strong>Not safe.</strong> This password was found in leaks '+n.toLocaleString()+' times, so criminals already know it. <strong>What to do:</strong> stop using it on every site, and <a href="https://myaccount.google.com/signinoptions/password" target="_blank" rel="noopener noreferrer">change your Google password now</a>.');
+    else say('ok','<strong>Good news:</strong> this password is not on the known leak lists. That does not prove it is strong. For best safety, use a long password (3 or 4 random words) that you use on no other site.');
+  }catch(_){
+    state.pwErr=true;
+    say('bad','We could not reach the password service (you may be offline or blocked). Please check your connection and try again.');
+  }
+  $('pwi').value='';
+  $('pwi').type='password';
+  $('eye').innerHTML=EYE;
+  $('eye').setAttribute('aria-label','Show password');
+  nav();
+};
 $('pwi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('pwb').click()}});
+
 document.querySelectorAll('#brc button').forEach(b=>b.onclick=()=>{
-const off=state.breach===+b.dataset.v;state.breach=off?null:+b.dataset.v;
-document.querySelectorAll('#brc button').forEach(x=>x.classList.toggle('sel',!off&&x===b));nav()});
+  const off=state.breach===+b.dataset.v;
+  state.breach=off?null:+b.dataset.v;
+  document.querySelectorAll('#brc button').forEach(x=>{
+    const on=!off&&x===b;
+    x.classList.toggle('sel',on);
+    x.setAttribute('aria-pressed',String(on));
+  });
+  nav();
+});
+
 const STEPS=[
-['Recent security alerts','https://myaccount.google.com/notifications','Look for sign-in alerts you do not recognize, especially from unfamiliar places or at odd hours.','Follow Google\'s prompts to secure your account, then change your password.'],
-['Devices signed in','https://myaccount.google.com/device-activity','Look for phones or computers that are not yours.','Select the unknown device, then choose "Sign out".'],
-['2-step verification and passkeys','https://myaccount.google.com/signinoptions/two-step-verification','Make sure it is switched on, and that every phone, key or app listed belongs to you.','Remove any phone, key or app that is not yours.'],
-['Recovery email and phone','https://myaccount.google.com/recovery/email','Hackers often swap these to take the account back later. This page shows your recovery email. Your recovery phone is on the main Security page. Both must be yours.','Replace them with your own email and phone number.'],
-['Apps and sites with access','https://myaccount.google.com/connections','Look for apps or sites you do not remember or no longer use.','Select the app, then choose "Remove access".'],
-['Gmail forwarding and filters','https://mail.google.com/mail/u/0/#settings/fwdandpop','Easiest on a computer. On a phone, use your browser (not the Gmail app) with "Desktop site" turned on. Check Forwarding for addresses you do not know. Then check the Filters tab for rules that forward or delete mail, and Accounts for people with access to your mail.','Delete any forwarding address, filter or helper account you do not recognize.']];
-const NORMAL=['Alerts about sign-ins you made yourself are normal. Be worried about places or devices you have never used.','Phones and computers you use, or used in the last few weeks, are normal. Be worried about devices you never owned or places you have never been.','Your own phone, a security key you bought, or an app you set up are normal. Be worried about phone numbers or devices you do not know.','Your own email and phone number are normal. Be worried about any you do not recognize.','Apps or sites you remember using are normal. Be worried about names you do not recognize and apps you never use.','No forwarding address and no filters is normal. Be worried about a forwarding address you did not add, or filters that skip your inbox or delete mail.'];
+  ['Recent security alerts','https://myaccount.google.com/notifications','Look for sign-in alerts you do not recognize, especially from unfamiliar places or at odd hours.','Follow Google\'s prompts to secure your account, then change your password.'],
+  ['Devices signed in','https://myaccount.google.com/device-activity','Look for phones or computers that are not yours.','Select the unknown device, then choose "Sign out".'],
+  ['2-step verification and passkeys','https://myaccount.google.com/signinoptions/two-step-verification','Make sure it is switched on, and that every phone, key or app listed belongs to you.','Remove any phone, key or app that is not yours.'],
+  ['Recovery email and phone','https://myaccount.google.com/recovery/email','Hackers often swap these to take the account back later. This page shows your recovery email (your recovery phone is on the main Security page). Both must be yours.','Replace them with your own email and phone number.'],
+  ['Apps and sites with access','https://myaccount.google.com/connections','Look for apps or sites you do not remember or no longer use.','Select the app, then choose "Remove access".'],
+  ['Gmail forwarding and filters','https://mail.google.com/mail/#settings/fwdandpop','Easiest on a computer. On a phone, open Gmail in your browser with "Desktop site" turned on (or go to Settings → See all settings → Forwarding and POP/IMAP). Check Forwarding, Filters, and Accounts for anything you did not add.','Delete any forwarding address, filter or helper account you do not recognize.']
+];
+const NORMAL=[
+  'Alerts about sign-ins you made yourself are normal. Be worried about places or devices you have never used.',
+  'Phones and computers you use, or used in the last few weeks, are normal. Be worried about devices you never owned or places you have never been.',
+  'Your own phone, a security key you bought, or an app you set up are normal. Be worried about phone numbers or devices you do not know.',
+  'Your own email and phone number are normal. Be worried about any you do not recognize.',
+  'Apps or sites you remember using are normal. Be worried about names you do not recognize and apps you never use.',
+  'No forwarding address and no filters is normal. Be worried about a forwarding address you did not add, or filters that skip your inbox or delete mail.'
+];
+
 STEPS.forEach((st,i)=>{
-const d=document.createElement('div');d.className='step';
-d.innerHTML='<div class="sh"><i>'+(i+1)+'</i><span>'+st[0]+'</span></div><p class="mut">'+st[2]+'</p><a class="btn block ghost" href="'+st[1]+'" target="_blank" rel="noopener">Open this page (new tab)</a><p class="q">What did you see?</p><div class="choice three"><button class="alt g" data-v="ok">All looks fine</button><button class="alt r" data-v="sus">Something looks wrong</button><button class="alt u" data-v="unsure">I am not sure</button></div><div class="tip"><strong>What to do:</strong> '+st[3]+'</div><div class="tip help"><strong>Not sure?</strong> '+NORMAL[i]+' Still unsure? Ask someone you trust, or use Google Security Checkup.</div>';
-d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-const off=state.steps[i]===b.dataset.v;if(off)delete state.steps[i];else state.steps[i]=b.dataset.v;
-d.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',!off&&x===b));d.dataset.s=off?'':b.dataset.v;
-d.querySelector('.sh i').textContent=off?i+1:b.dataset.v==='ok'?'✓':b.dataset.v==='sus'?'!':'?';upd()});
-$('steps').appendChild(d)});
-function upd(){const n=Object.keys(state.steps).length;$('pb').style.width=(n/STEPS.length*100)+'%';$('pt').textContent=n+' of '+STEPS.length+' done';nav()}
+  const d=document.createElement('div');
+  d.className='step';
+  d.innerHTML='<div class="sh"><i>'+(i+1)+'</i><span>'+st[0]+'</span></div><p class="mut">'+st[2]+'</p><a class="btn block ghost" href="'+st[1]+'" target="_blank" rel="noopener noreferrer">Open this page (new tab)</a><p class="q">What did you see?</p><div class="choice three" role="group" aria-label="'+st[0]+' result"><button type="button" class="alt g" data-v="ok" aria-pressed="false">All looks fine</button><button type="button" class="alt r" data-v="sus" aria-pressed="false">Something looks wrong</button><button type="button" class="alt u" data-v="unsure" aria-pressed="false">I am not sure</button></div><div class="tip"><strong>What to do:</strong> '+st[3]+'</div><div class="tip help"><strong>Not sure?</strong> '+NORMAL[i]+' Still unsure? Ask someone you trust, or use Google Security Checkup.</div>';
+  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const off=state.steps[i]===b.dataset.v;
+    if(off)delete state.steps[i];
+    else state.steps[i]=b.dataset.v;
+    d.querySelectorAll('button').forEach(x=>{
+      const on=!off&&x===b;
+      x.classList.toggle('sel',on);
+      x.setAttribute('aria-pressed',String(on));
+    });
+    d.dataset.s=off?'':b.dataset.v;
+    d.querySelector('.sh i').textContent=off?i+1:b.dataset.v==='ok'?'✓':b.dataset.v==='sus'?'!':'?';
+    upd();
+  });
+  $('steps').appendChild(d);
+});
+
+function upd(){
+  const vals=Object.values(state.steps);
+  const n=vals.length;
+  const uns=vals.filter(v=>v==='unsure').length;
+  $('pb').style.width=(n/STEPS.length*100)+'%';
+  $('pt').textContent=n+' of '+STEPS.length+' checked'+(uns?' ('+uns+' unsure)':'');
+  nav();
+}
+
 function nav(){
-const done=[state.pw!==null,state.breach!==null,Object.keys(state.steps).length===STEPS.length,state.shown];
-const first=done.indexOf(false);
-document.querySelectorAll('#nav a').forEach((a,i)=>{a.classList.toggle('done',done[i]);a.classList.toggle('cur',i===first);a.setAttribute('aria-label',a.textContent.slice(1)+(done[i]?' (done)':''))})}
+  const vals=Object.values(state.steps);
+  const decided=vals.filter(v=>v!=='unsure').length;
+  const done=[state.pw!==null,state.breach!==null,decided===STEPS.length,state.shown];
+  const first=done.indexOf(false);
+  document.querySelectorAll('#nav a').forEach((a,i)=>{
+    a.classList.toggle('done',done[i]);
+    a.classList.toggle('cur',i===first);
+    a.setAttribute('aria-label',a.dataset.label+(done[i]?' (done)':''));
+  });
+}
+
+function buildPlainText(lvl,ttl,sub,sus,uns,left){
+  return [
+    'Google Account Safety Check — '+ttl,
+    sub,
+    '',
+    '1. Password: '+(state.pw===null?(state.pwErr?'Check failed (offline/error)':'Not checked yet'):state.pw>0?'Found in known leaks ('+state.pw.toLocaleString()+' times)':'Not found in known leaks'),
+    '2. Email leaks: '+(state.breach===null?'Not checked yet':state.breach?'Found in a leak':'No leaks reported'),
+    '3. Account pages: '+(sus.length?'Suspicious activity in: '+sus.join(', '):left?left+' of '+STEPS.length+' still need review'+(uns?' ('+uns+' marked unsure)':''):'Nothing wrong found'),
+    '',
+    'Official guide: https://ashtechhub.github.io/Google-Account-Safety-Check/'
+  ].join('\n');
+}
+
 $('smb').onclick=()=>{
-state.shown=true;
-const sus=STEPS.filter((_,i)=>state.steps[i]==='sus').map(x=>x[0]);
-const uns=STEPS.filter((_,i)=>state.steps[i]==='unsure').length;const left=STEPS.length-Object.values(state.steps).filter(v=>v!=='unsure').length;
-const leak=state.pw>0||state.breach===1;
-const todo=[state.pw===null?['Step 1: password check','#pw']:0,state.breach===null?['Step 2: email check','#br']:0,left?['Step 3: '+left+(left===1?' account page':' account pages'),'#au']:0].filter(Boolean);
-let lvl,ttl,sub;
-if(sus.length){lvl='bad';ttl='Action needed';sub='You marked something as suspicious. Your account may be at risk, so please follow the steps below.'}
-else if(leak){lvl='warn';ttl='Take some care';sub='Your details appear in a known leak. Nothing looks wrong in your account, but a few quick steps will keep you safe.'}
-else if(todo.length){lvl='warn';ttl='Not finished yet';sub='Nothing worrying so far, but some checks are still missing.'}
-else{lvl='ok';ttl='Looks good so far';sub='No warning signs were found in the checks you did.'}
-const sym={ok:'✓',warn:'!',bad:'✕'};
-let h='<div class="verdict '+lvl+'"><span class="big" aria-hidden="true">'+sym[lvl]+'</span><div><h3>'+ttl+'</h3><p>'+sub+'</p></div></div><ul class="res">';
-const li=(c,t,l)=>'<li><span class="tag '+c+'">'+t+'</span><span>'+l+'</span></li>';
-h+=li(state.pw===null?'warn':state.pw>0?'bad':'ok',state.pw===null?'Not done':state.pw>0?'Problem':'Good','Password: '+(state.pw===null?'not checked yet':state.pw>0?'found in known leaks':'not found in known leaks'));
-h+=li(state.breach===null?'warn':state.breach?'bad':'ok',state.breach===null?'Not done':state.breach?'Problem':'Good','Email leaks: '+(state.breach===null?'not checked yet':state.breach?'your email was in a leak':'no leaks reported'));
-h+=li(sus.length?'bad':left?'warn':'ok',sus.length?'Problem':left?'Not done':'Good','Account pages: '+(sus.length?'something looked wrong in '+sus.join(', '):left?left+' of '+STEPS.length+' not checked yet':'nothing wrong found'))+'</ul>';
-if(todo.length)h+='<p><strong>Still to do:</strong> '+todo.map(t=>'<a href="'+t[1]+'">'+t[0]+'</a>').join(', ')+'.</p>';
-if(uns)h+='<p>You were not sure about '+uns+(uns===1?' page':' pages')+'. Ask someone you trust to look with you, or use <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener">Google Security Checkup</a>.</p>';
-if(sus.length)h+='<h3>What to do now, in this order</h3><ol><li>Use a phone or computer you trust.</li><li>Change your Google password to a new, long one you use nowhere else.</li><li>Sign out of all devices on the devices page.</li><li>Remove unknown apps, forwarding rules, filters and helpers.</li><li>Turn on 2-step verification (passkeys are best) and check your recovery email and phone.</li><li>Locked out? Use <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener">Google account recovery</a>.</li><li>Change the password on any other site where you used the same one, and warn your contacts if odd emails were sent from your account.</li></ol>';
-else if(leak)h+='<h3>What to do</h3><ol><li>Change your Google password to a new, long one you use nowhere else.</li><li>Change it on any other site where you used the same password.</li><li>Make sure 2-step verification is on.</li></ol>';
-else h+='<p>This is not proof of safety, since only Google sees real sign-in activity. Keep 2-step verification on, use a different password for each site, and repeat this check every few months.</p>';
-h+='<div class="row"><button class="block alt" onclick="window.print()">Print or save these results</button></div>';
-$('smo').innerHTML=h;nav();$('smo').scrollIntoView({behavior:'smooth',block:'start'})};
-if('IntersectionObserver' in window){}
-function sz(){document.documentElement.style.setProperty("--navh",$("nav").offsetHeight+"px")}
-addEventListener("resize",sz);addEventListener("load",sz);sz();
+  state.shown=true;
+  const sus=STEPS.filter((_,i)=>state.steps[i]==='sus').map(x=>x[0]);
+  const uns=STEPS.filter((_,i)=>state.steps[i]==='unsure').length;
+  const left=STEPS.length-Object.values(state.steps).filter(v=>v!=='unsure').length;
+  const leak=state.pw>0||state.breach===1;
+  const todo=[
+    state.pw===null?['Step 1: password check','#pw']:0,
+    state.breach===null?['Step 2: email check','#br']:0,
+    left?['Step 3: '+left+(left===1?' account page':' account pages')+(uns?' (including '+uns+' unsure)':''),'#au']:0
+  ].filter(Boolean);
+
+  let lvl,ttl,sub;
+  if(sus.length){lvl='bad';ttl='Action needed';sub='You marked something as suspicious. Your account may be at risk, so please follow the steps below.'}
+  else if(leak){lvl='warn';ttl='Take some care';sub='Your details appear in a known leak. Nothing looks wrong in your account, but a few quick steps will keep you safe.'}
+  else if(todo.length){lvl='warn';ttl='Not finished yet';sub='Nothing worrying so far, but some checks still need a clear answer.'}
+  else{lvl='ok';ttl='Looks good so far';sub='No warning signs were found in the checks you did.'}
+
+  const sym={ok:'✓',warn:'!',bad:'✕'};
+  let h='<div class="verdict '+lvl+'"><span class="big" aria-hidden="true">'+sym[lvl]+'</span><div><h3>'+ttl+'</h3><p>'+sub+'</p></div></div><ul class="res">';
+  const li=(c,t,l)=>'<li><span class="tag '+c+'">'+t+'</span><span>'+l+'</span></li>';
+
+  const pwTag=state.pw===null?(state.pwErr?'Offline':'Not done'):state.pw>0?'Problem':'Good';
+  const pwTxt=state.pw===null?(state.pwErr?'could not reach check service — try again online':'not checked yet'):state.pw>0?'found in known leaks':'not found in known leaks';
+  h+=li(state.pw===null?'warn':state.pw>0?'bad':'ok',pwTag,'Password: '+pwTxt);
+  h+=li(state.breach===null?'warn':state.breach?'bad':'ok',state.breach===null?'Not done':state.breach?'Problem':'Good','Email leaks: '+(state.breach===null?'not checked yet':state.breach?'your email was in a leak':'no leaks reported'));
+  h+=li(sus.length?'bad':left?'warn':'ok',sus.length?'Problem':left?'Not done':'Good','Account pages: '+(sus.length?'something looked wrong in '+sus.join(', '):left?left+' of '+STEPS.length+' not checked yet'+(uns?' ('+uns+' unsure)':''):'nothing wrong found'))+'</ul>';
+
+  if(todo.length)h+='<p><strong>Still to do:</strong> '+todo.map(t=>'<a href="'+t[1]+'">'+t[0]+'</a>').join(', ')+'.</p>';
+  if(uns)h+='<p>You were not sure about '+uns+(uns===1?' page':' pages')+'. Ask someone you trust to look with you, or use <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Google Security Checkup</a>.</p>';
+
+  if(sus.length)h+='<h3>What to do now, in this order</h3><ol><li>Use a phone or computer you trust.</li><li>Change your Google password to a new, long one you use nowhere else.</li><li>Sign out of all devices on the devices page.</li><li>Remove unknown apps, forwarding rules, filters and helpers.</li><li>Turn on 2-step verification (passkeys are best) and check your recovery email and phone.</li><li>Locked out? Use <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener noreferrer">Google account recovery</a>.</li><li>Change the password on any other site where you used the same one, and warn your contacts if odd emails were sent from your account.</li></ol>';
+  else if(leak)h+='<h3>What to do</h3><ol><li>Change your Google password to a new, long one you use nowhere else.</li><li>Change it on any other site where you used the same password.</li><li>Make sure 2-step verification is on.</li></ol>';
+  else h+='<p>This is not proof of safety, since only Google sees real sign-in activity. Keep 2-step verification on, use a different password for each site, and repeat this check every few months.</p>';
+
+  h+='<div class="actions"><button type="button" class="alt" id="cpy">Copy summary</button><button type="button" class="alt" onclick="window.print()">Print or save PDF</button></div>';
+  $('smo').innerHTML=h;
+
+  $('cpy').onclick=async()=>{
+    const txt=buildPlainText(lvl,ttl,sub,sus,uns,left);
+    try{
+      await navigator.clipboard.writeText(txt);
+      $('cpy').textContent='Copied!';
+      setTimeout(()=>{if($('cpy'))$('cpy').textContent='Copy summary'},2000);
+    }catch(_){
+      $('cpy').textContent='Copy failed — use Print';
+    }
+  };
+
+  nav();
+  $('smo').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+$('rst').onclick=()=>{
+  state.pw=null;state.pwErr=false;state.breach=null;state.steps={};state.shown=false;
+  $('pwi').value='';$('pwr').className='msg';$('pwr').innerHTML='';$('smo').innerHTML='';
+  document.querySelectorAll('#brc button,.step button').forEach(b=>{b.classList.remove('sel');b.setAttribute('aria-pressed','false')});
+  document.querySelectorAll('.step').forEach((d,i)=>{d.dataset.s='';d.querySelector('.sh i').textContent=i+1});
+  upd();
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+
+if('IntersectionObserver' in window){
+  const links=[...document.querySelectorAll('#nav a')];
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        const id='#'+en.target.id;
+        links.forEach(a=>a.classList.toggle('view',a.getAttribute('href')===id));
+      }
+    });
+  },{rootMargin:'-30% 0px -55% 0px'});
+  document.querySelectorAll('section[data-step]').forEach(s=>io.observe(s));
+}
+
+function sz(){document.documentElement.style.setProperty('--navh',$('nav').offsetHeight+'px')}
+addEventListener('resize',sz);addEventListener('load',sz);sz();
 nav();
 </script>
-
-</body></html>
+</body>
+</html>
