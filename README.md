@@ -10,12 +10,12 @@ A free, simple guide to help you check whether your Google account may be compro
 
 ## What it does
 
-1. **Password check:** tells you if a password appears in known data leaks, using the free Pwned Passwords service. Google's own Password Checkup is offered first, so you can skip typing anything.
+1. **Password check:** offers Google's own Password Checkup first (no typing), and optionally checks a password against known data leaks using the free Pwned Passwords service. The manual field is hidden behind an "advanced" disclosure so most people never need to type anything.
 2. **Email breach lookup:** links to Have I Been Pwned and explains how to read the result.
-3. **Google account audit:** a six-step checklist (recent activity, signed-in devices, 2-step verification, recovery email and phone, connected apps, Gmail forwarding, filters and delegates).
-4. **Summary and action plan:** a plain-language recap, a copyable summary, a print view that shows only the results, and a recovery checklist if anything looks wrong.
+3. **Google account audit:** a six-step checklist (recent activity, signed-in devices, 2-step verification, recovery email and phone, connected apps, Gmail forwarding, filters and delegates). Each step shows what is normal before asking for a decision, and a "short on time" note points to the three items that catch most break-ins.
+4. **Summary and action plan:** a plain-language recap, a copyable summary, a print view that shows only the results, a print-only blank checklist, and a recovery checklist if anything looks wrong.
 
-Also includes a **Helper mode** (for walking someone else through their own device) and an **Emergency steps** drawer for accounts that appear hacked right now.
+Also includes a **Helper mode** (for walking someone else through their own device, with a short script per step), an **Emergency steps** drawer for accounts that appear hacked right now, a **Share this guide** button (uses the system share sheet where available, otherwise copies the official URL), a **skip link**, and a `<noscript>` notice.
 
 ## Don't type passwords into sites you don't trust
 
@@ -28,6 +28,7 @@ As a general rule, never type a password into a website you don't fully trust. W
 - **Readable:** open `index.html` (or View source in your browser) and read exactly what it does.
 - **Enforced by your browser:** a Content-Security-Policy in the page limits it to contacting one outside service, `api.pwnedpasswords.com`. Passwords are hashed in your browser and only the first 5 characters of the hash are sent (the k-anonymity method).
 - **You can skip typing:** the page offers Google's Password Checkup first, and steps 2 to 4 never ask for a password.
+- **Share and copy are user-initiated:** nothing leaves the device until those buttons are pressed.
 
 A website can't prove its own honesty, so don't rely on this page alone: check the address bar, and prefer the no-typing option if in doubt.
 
@@ -40,7 +41,7 @@ A website can't prove its own honesty, so don't rely on this page alone: check t
 
 Download `index.html` and open it in a modern browser. No install or build step is needed. The password check needs an internet connection and a secure context, so it works most reliably over HTTPS or a local static server (for example `python3 -m http.server`) rather than `file://`.
 
-If you host your own copy, change `OFFICIAL_HOST` and `OFFICIAL_URL` near the top of the script, or visitors will see the "not the official address" warning. The MIT license lets you copy and modify this, as long as the copyright notice stays.
+If you host your own copy, change `OFFICIAL_HOST` and `OFFICIAL_URL` near the top of the script, or visitors will see the "not the official address" warning. Also update `LINKS_REVIEWED` when you re-check Google's settings URLs (shown as "Links checked: …" in the trust section). The MIT license lets you copy and modify this, as long as the copyright notice stays.
 
 ## Limitations
 
