@@ -280,6 +280,11 @@ button.x{flex:none;width:40px;min-height:40px;padding:0;border-radius:50%;backgr
   </details>
   <div class="rule"><strong>General rule:</strong> don't type your passwords into websites you don't fully trust. Fake look-alike sites exist to steal them. <a href="#trust">Why this site is different</a></div>
   <a class="btn block" href="https://passwords.google.com/checkup" target="_blank" rel="noopener noreferrer">Use Google's Password Checkup (type nothing)</a>
+  <p class="q">After using it, what did it show?</p>
+  <div class="choice" id="pgc" role="group" aria-label="Google Password Checkup result">
+    <button type="button" class="alt g" data-v="0" aria-pressed="false">No problems found</button>
+    <button type="button" class="alt r" data-v="1" aria-pressed="false">Problems found</button>
+  </div>
   <details class="why manual-pw">
     <summary>Or check a password here (optional, advanced)</summary>
     <p class="mut small">Only a 5-character hash prefix leaves your device. Nothing is stored.</p>
@@ -413,7 +418,7 @@ button.x{flex:none;width:40px;min-height:40px;padding:0;border-radius:50%;backgr
 </dialog>
 
 <script>
-const state={pw:null,pwErr:false,breach:null,steps:{},shown:false,activeSection:null};
+const state={pwg:null,pw:null,pwErr:false,breach:null,steps:{},shown:false,activeSection:null};
 const $=id=>document.getElementById(id);
 const SMOOTH=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 const EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -481,6 +486,8 @@ async function sha1(t){
   const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(t));
   return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
 }
+const pwDone=()=>state.pw!==null||state.pwg!==null;
+const pwBad=()=>state.pw>0||state.pwg===1;
 function say(c,t){const o=$('pwr');o.className='msg '+c;o.innerHTML=t}
 
 $('pwb').onclick=async()=>{
@@ -513,6 +520,17 @@ $('pwb').onclick=async()=>{
   nav();
 };
 $('pwi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('pwb').click()}});
+
+document.querySelectorAll('#pgc button').forEach(b=>b.onclick=()=>{
+  const off=state.pwg===+b.dataset.v;
+  state.pwg=off?null:+b.dataset.v;
+  document.querySelectorAll('#pgc button').forEach(x=>{
+    const on=!off&&x===b;
+    x.classList.toggle('sel',on);
+    x.setAttribute('aria-pressed',String(on));
+  });
+  nav();
+});
 
 document.querySelectorAll('#brc button').forEach(b=>b.onclick=()=>{
   const off=state.breach===+b.dataset.v;
@@ -559,7 +577,7 @@ STEPS.forEach((st,i)=>{
   const normal='<p class="small normal-hint"><strong>What\'s normal:</strong> '+NORMAL[i]+'</p>';
   const extras=(st[4]||[]).map(x=>'<a class="btn block ghost" href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>').join('');
   const checklist=st[5]?'<details class="why"><summary>What to check</summary><ul>'+st[5].map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'';
-  d.innerHTML='<button type="button" class="sh" id="sh-'+i+'" aria-expanded="'+(i===0)+'" aria-controls="sb-'+i+'"><i>'+(i+1)+'</i><span class="t">'+st[0]+'</span><em class="st"></em><span class="chev" aria-hidden="true"></span></button><div class="sb" id="sb-'+i+'" role="region" aria-labelledby="sh-'+i+'"><p class="mut small">'+st[2]+'</p>'+normal+helper+'<a class="btn block ghost" href="'+st[1]+'" target="_blank" rel="noopener noreferrer">Open page <span style="font-weight:400;margin-left:.4em;opacity:.85">(new tab)</span></a>'+extras+checklist+'<p class="q">What did you find?</p><div class="choice three" role="group" aria-label="'+st[0]+' status"><button type="button" class="alt g" data-v="ok" aria-pressed="false">Looks fine</button><button type="button" class="alt r" data-v="sus" aria-pressed="false">Something wrong</button><button type="button" class="alt u" data-v="unsure" aria-pressed="false">Not sure</button></div><div class="tip"><strong>Action:</strong> '+st[3]+'</div><div class="tip help"><strong>Not sure?</strong> Don\'t change settings. Review with a trusted person or use <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Security Checkup</a>.</div></div>';
+  d.innerHTML='<button type="button" class="sh" id="sh-'+i+'" aria-expanded="'+(i===0)+'" aria-controls="sb-'+i+'"><i>'+(i+1)+'</i><span class="t">'+st[0]+'</span><em class="st"></em><span class="chev" aria-hidden="true"></span></button><div class="sb" id="sb-'+i+'" role="region" aria-labelledby="sh-'+i+'"><p class="mut small">'+st[2]+'</p>'+normal+helper+'<a class="btn block ghost" href="'+st[1]+'" target="_blank" rel="noopener noreferrer">Open page <span style="font-weight:400;margin-left:.4em;opacity:.85">(new tab)</span></a>'+extras+checklist+'<p class="q">What did you find?</p><div class="choice three" role="group" aria-label="'+st[0]+' status"><button type="button" class="alt g" data-v="ok" aria-pressed="false">Looks fine</button><button type="button" class="alt r" data-v="sus" aria-pressed="false">Something wrong</button><button type="button" class="alt u" data-v="unsure" aria-pressed="false">Not sure</button></div><div class="tip"><strong>Action:</strong> '+st[3]+'</div><div class="tip help"><strong>Not sure?</strong> Re-read "What\'s normal" above and compare it with what you see. Still unsure? Don\'t change any settings. Ask a trusted person, or use <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Security Checkup</a>. You can move on when ready, and this item will be listed in your results.</div></div>';
   d.querySelector('.sh').onclick=()=>{
     if(d.classList.contains('open')){d.classList.remove('open');d.querySelector('.sh').setAttribute('aria-expanded','false')}
     else openStep(i,true);
@@ -573,7 +591,7 @@ STEPS.forEach((st,i)=>{
     d.querySelector('.sh i').textContent=off?i+1:b.dataset.v==='ok'?'✓':b.dataset.v==='sus'?'!':'?';
     d.querySelector('.st').textContent=off?'':STATUS[b.dataset.v];
     upd();
-    if(!off&&b.dataset.v!=='sus'){
+    if(!off&&b.dataset.v==='ok'){
       const nx=STEPS.findIndex((_,j)=>j>i&&!state.steps[j]);
       if(nx>-1)setTimeout(()=>openStep(nx,true),380);
     }
@@ -593,7 +611,7 @@ function upd(){
 function nav(){
   const vals=Object.values(state.steps);
   const decided=vals.filter(v=>v!=='unsure').length;
-  const done=[state.pw!==null,state.breach!==null,decided===STEPS.length,state.shown];
+  const done=[pwDone(),state.breach!==null,decided===STEPS.length,state.shown];
   const first=done.indexOf(false);
   document.querySelectorAll('#stepnav a').forEach((a,i)=>{
     const isView=state.activeSection===a.getAttribute('href');
@@ -611,7 +629,7 @@ function buildPlainText(lvl,ttl,sub,sus,uns,left){
   return [
     'Google Account Safety Check — '+ttl,
     'Checked on '+today(),sub,'',
-    '1. Password: '+(state.pw===null?(state.pwErr?'Offline/error':'Not checked'):state.pw>0?'Leaked ('+state.pw.toLocaleString()+'×)':'Not in leaks'),
+    '1. Password: '+(!pwDone()?(state.pwErr?'Offline/error':'Not checked'):state.pw>0?'Leaked ('+state.pw.toLocaleString()+'×)':state.pwg===1?'Google Password Checkup found problems':state.pw===0?'Not in leaks':'No problems found (Google Password Checkup)'),
     '2. Email leaks: '+(state.breach===null?'Not checked':state.breach?'Leak reported':'No leak reported'),
     '3. Account pages: '+(sus.length?'Flagged: '+sus.join(', '):left?left+' left'+(uns?' ('+uns+' unsure)':''):'Clean'),
     '','https://ashtechhub.github.io/Google-Account-Safety-Check/'
@@ -623,8 +641,8 @@ $('smb').onclick=()=>{
   const sus=STEPS.filter((_,i)=>state.steps[i]==='sus').map(x=>x[0]);
   const uns=STEPS.filter((_,i)=>state.steps[i]==='unsure').length;
   const left=STEPS.length-Object.values(state.steps).filter(v=>v!=='unsure').length;
-  const leak=state.pw>0||state.breach===1;
-  const todo=[state.pw===null?['Step 1','#pw']:0,state.breach===null?['Step 2','#br']:0,left?['Step 3 ('+left+' left)','#au']:0].filter(Boolean);
+  const leak=pwBad()||state.breach===1;
+  const todo=[!pwDone()?['Step 1','#pw']:0,state.breach===null?['Step 2','#br']:0,left?['Step 3 ('+left+' left)','#au']:0].filter(Boolean);
 
   let lvl,ttl,sub;
   if(sus.length){lvl='bad';ttl='Action needed';sub='You flagged something suspicious. Follow the recovery order below.'}
@@ -635,7 +653,7 @@ $('smb').onclick=()=>{
   const sym={ok:'✓',warn:'!',bad:'✕'};
   let h='<p class="printonly small">Checked on '+today()+' · Google Account Safety Check · '+OFFICIAL_URL+'</p><div class="verdict '+lvl+'"><span class="big" aria-hidden="true">'+sym[lvl]+'</span><div><h3>'+ttl+'</h3><p>'+sub+'</p></div></div><ul class="res">';
   const li=(c,t,l)=>'<li><span class="tag '+c+'">'+t+'</span><span>'+l+'</span></li>';
-  h+=li(state.pw===null?'warn':state.pw>0?'bad':'ok',state.pw===null?(state.pwErr?'Offline':'Pending'):state.pw>0?'Leaked':'OK','Password: '+(state.pw===null?(state.pwErr?'check failed':'not checked'):state.pw>0?'found in leaks':'not in leaks'));
+  h+=li(!pwDone()?'warn':pwBad()?'bad':'ok',!pwDone()?(state.pwErr?'Offline':'Pending'):pwBad()?'Leaked':'OK','Password: '+(!pwDone()?(state.pwErr?'check failed':'not checked'):state.pw>0?'found in leaks':state.pwg===1?'Google Password Checkup found problems':state.pw===0?'not in leaks':'no problems found'));
   h+=li(state.breach===null?'warn':state.breach?'bad':'ok',state.breach===null?'Pending':state.breach?'Leaked':'OK','Email: '+(state.breach===null?'not checked':state.breach?'leak reported':'no leak reported'));
   h+=li(sus.length?'bad':left?'warn':'ok',sus.length?'Flagged':left?'Pending':'OK','Account: '+(sus.length?sus.join(', '):left?left+' left'+(uns?' ('+uns+' unsure)':''):'clean'))+'</ul>';
 
@@ -665,9 +683,9 @@ $('rst').onclick=()=>{
     return;
   }
   clearTimeout(resetTimer);resetArmed=false;$('rst').textContent='Reset all answers';$('rst').classList.remove('sel');
-  state.pw=null;state.pwErr=false;state.breach=null;state.steps={};state.shown=false;
+  state.pw=null;state.pwg=null;state.pwErr=false;state.breach=null;state.steps={};state.shown=false;
   $('pwi').value='';$('pwr').className='msg';$('pwr').innerHTML='';$('smo').innerHTML='';
-  document.querySelectorAll('#brc button,.step .choice button').forEach(b=>{b.classList.remove('sel');b.setAttribute('aria-pressed','false')});
+  document.querySelectorAll('#brc button,#pgc button,.step .choice button').forEach(b=>{b.classList.remove('sel');b.setAttribute('aria-pressed','false')});
   document.querySelectorAll('.step').forEach((d,i)=>{d.dataset.s='';d.querySelector('.sh i').textContent=i+1;d.querySelector('.st').textContent=''});openStep(0,false);
   upd();window.scrollTo({top:0,behavior:SMOOTH()});
 };
