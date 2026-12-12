@@ -15,7 +15,7 @@ A free, simple guide to help you check whether your Google account may be compro
 3. **Google account audit:** a six-step checklist (recent activity, signed-in devices, 2-step verification, recovery email and phone, connected apps, Gmail forwarding, filters and delegates). Each step shows what is normal before asking for a decision, and a "short on time" note points to the three items that catch most break-ins.
 4. **Summary and action plan:** a plain-language recap, a copyable summary, a print view that shows only the results, a print-only blank checklist, and a recovery checklist if anything looks wrong.
 
-Also includes a **Helper mode** (for walking someone else through their own device, with a short script per step), an **Emergency steps** drawer for accounts that appear hacked right now, a **Share this guide** button (uses the system share sheet where available, otherwise copies the official URL), a **skip link**, and a `<noscript>` notice.
+Also includes a **Helper mode** (for walking someone else through their own device, with a short script per step), an **Emergency steps** drawer for accounts that appear hacked right now, a **Share this guide** panel (the system share sheet where available, which includes Instagram, plus direct WhatsApp, Facebook, Telegram, X, email and text links, and a copy-link button; all share only the official URL), a **skip link**, and a `<noscript>` notice.
 
 ## Don't type passwords into sites you don't trust
 

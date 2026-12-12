@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Google Account Safety Check — Free Guided Security Audit</title>
-<meta name="description" content="A free, private, 10-minute step-by-step guide to check if your Google account is safe. Nothing you type is saved. Password checks send only a partial hash, never the password.">
+<meta name="description" content="A free, private, 10–15 minute step-by-step guide to check if your Google account is safe. Nothing you type is saved. Password checks send only a partial hash, never the password.">
 <meta name="theme-color" content="#f6f7fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1018" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Is my Google account safe?">
@@ -74,8 +74,8 @@ a.next:hover{color:var(--acc);background:var(--acc-soft)}
 button.alt{background:var(--surf-2);color:var(--ink);border:1px solid var(--line);font-weight:500}
 button:hover,a.btn:hover{filter:brightness(1.06)}
 button:active,a.btn:active{transform:scale(.985)}
-button.alt.sel{color:#fff;border-color:var(--acc);background:var(--acc);font-weight:600}
-button.alt.sel.g{background:#15803d;border-color:#15803d}button.alt.sel.r{background:#c0261b;border-color:#c0261b}button.alt.sel.u{background:#b45309;border-color:#b45309}
+button.alt.sel{color:var(--on);border-color:var(--acc);background:var(--acc);font-weight:600}
+button.alt.sel.g{background:#15803d;border-color:#15803d;color:#fff}button.alt.sel.r{background:#c0261b;border-color:#c0261b;color:#fff}button.alt.sel.u{background:#b45309;border-color:#b45309;color:#fff}
 :is(button,a,input,summary):focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
 
 label{display:block;font-weight:600;margin-top:12px;font-size:.94rem}
@@ -160,16 +160,23 @@ footer{text-align:center;margin-top:20px;color:var(--mut)}footer p{margin:.35em 
 .or{margin:12px 0 0}
 #trust ul{padding-left:1.25em}#trust li{margin:.55em 0;font-size:.93rem}
 
+/* Share panel */
+.sharegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sharegrid a.btn{min-height:48px}
+#share .small{margin-top:10px}
+
 /* Blank print checklist */
 #blank{display:none}
 #blank ol{padding-left:1.25em}#blank li{margin:.6em 0}
 
 @media print{
+  :root{color-scheme:light;--paper:#fff;--surf:#fff;--surf-2:#f2f2f2;--ink:#000;--mut:#333;--line:#bbb;--acc:#3b4fd8;--bad:#b42318;--badbg:#fdf1f0;--ok:#157f3b;--okbg:#eef8f2;--warn:#9a4a05;--warnbg:#fef7ea}
+  .noprint{display:none!important}
   body>main>*:not(#sm):not(#blank){display:none!important}
   #sm .row,#sm .reset-wrap,#sm .actions,#sm .ch+p{display:none!important}
   .printonly{display:block!important}
   body{background:#fff;color:#000}
-  section{border:0;padding:0}
+  section{border:0;padding:0;background:none}
   .verdict,.res .tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body.print-blank #sm{display:none!important}
   body.print-blank #blank{display:block!important}
@@ -189,7 +196,7 @@ footer{text-align:center;margin-top:20px;color:var(--mut)}footer p{margin:.35em 
   <p class="note start-note"><strong>Before you start:</strong> about 10–15 minutes for the full check. Keep this tab open — refreshing clears your answers. Repeat for each Google account you use, and have your recovery email &amp; phone handy.</p>
   <div class="seg" role="group" aria-label="Who is this check for?">
     <button type="button" class="sel" aria-pressed="true" data-m="me">For me</button>
-    <button type="button" class="sel-off" aria-pressed="false" data-m="ot">Helping someone</button>
+    <button type="button" aria-pressed="false" data-m="ot">Helping someone</button>
   </div>
   <p class="ot note"><strong>Helping someone?</strong> Use their device while they're signed in. Never ask for their password or 6-digit codes.</p>
   <button type="button" class="panic" id="panic" aria-expanded="false" aria-controls="sos">I think my account is hacked right now</button>
@@ -336,9 +343,18 @@ footer{text-align:center;margin-top:20px;color:var(--mut)}footer p{margin:.35em 
   <p class="small">https://ashtechhub.github.io/Google-Account-Safety-Check/</p>
 </section>
 
+<section id="share">
+  <div class="ch"><h2>Share this guide</h2></div>
+  <p class="mut small">Send it to someone who might need it. Only the official link is shared, never anything you typed here.</p>
+  <button type="button" id="shr" class="block" hidden>Share… (WhatsApp, Instagram, and more)</button>
+  <div class="sharegrid" id="sharegrid"></div>
+  <div class="row"><button type="button" id="cpl" class="alt block">Copy link</button></div>
+  <p class="small mut">Instagram has no web share link. Use the "Share…" button and pick Instagram, or copy the link and paste it into a message or your bio.</p>
+</section>
+
 <footer>
   <p>By <strong>AshMade</strong> · <a href="https://github.com/AshTechHub/Google-Account-Safety-Check" target="_blank" rel="noopener noreferrer">Source</a></p>
-  <p><a href="#trust">Why trust this site?</a> · <button type="button" id="shr" class="linkbtn">Share this guide</button></p>
+  <p><a href="#trust">Why trust this site?</a> · <a href="#share">Share this guide</a></p>
   <p>Verify URL: <strong>ashtechhub.github.io/Google-Account-Safety-Check</strong></p>
   <p>Independent guide; not affiliated with Google or Have I Been Pwned.</p>
 </footer>
@@ -347,6 +363,7 @@ footer{text-align:center;margin-top:20px;color:var(--mut)}footer p{margin:.35em 
 <script>
 const state={pw:null,pwErr:false,breach:null,steps:{},shown:false,activeSection:null};
 const $=id=>document.getElementById(id);
+const SMOOTH=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 const EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYEOFF='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 $('eye').innerHTML=EYE;
@@ -368,8 +385,8 @@ const sosT=o=>{
   s.hidden=!o;
   b.textContent=o?'Close emergency steps':'I think my account is hacked right now';
   b.setAttribute('aria-expanded',String(o));
-  if(o){s.scrollIntoView({behavior:'smooth',block:'start'});const t=s.querySelector('h2');t.tabIndex=-1;t.focus({preventScroll:true})}
-  else{window.scrollTo({top:0,behavior:'smooth'});b.focus({preventScroll:true})}
+  if(o){s.scrollIntoView({behavior:SMOOTH(),block:'start'});const t=s.querySelector('h2');t.tabIndex=-1;t.focus({preventScroll:true})}
+  else{window.scrollTo({top:0,behavior:SMOOTH()});b.focus({preventScroll:true})}
 };
 $('panic').onclick=()=>sosT($('sos').hidden);
 $('sosx').onclick=()=>sosT(false);
@@ -397,13 +414,15 @@ $('eye').onclick=()=>{
 };
 
 async function copyText(t){
-  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return}
+  if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(t);return}catch(_){}}
   const ta=document.createElement('textarea');
   ta.value=t;ta.setAttribute('readonly','');
   ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
   document.body.appendChild(ta);ta.select();
-  try{document.execCommand('copy')}catch(_){}
+  let ok=false;
+  try{ok=document.execCommand('copy')}catch(_){}
   finally{ta.remove()}
+  if(!ok)throw new Error('copy failed');
 }
 
 async function sha1(t){
@@ -479,7 +498,7 @@ STEPS.forEach((st,i)=>{
   const normal='<p class="small normal-hint"><strong>What\'s normal:</strong> '+NORMAL[i]+'</p>';
   const extras=(st[4]||[]).map(x=>'<a class="btn block ghost" href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>').join('');
   const checklist=st[5]?'<details class="why"><summary>What to check</summary><ul>'+st[5].map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'';
-  d.innerHTML='<div class="sh"><i>'+(i+1)+'</i><span>'+st[0]+'</span></div><p class="mut small">'+st[2]+'</p>'+normal+helper+'<a class="btn block ghost" href="'+st[1]+'" target="_blank" rel="noopener noreferrer">Open page <span class="mut" style="font-weight:400">(new tab)</span></a>'+extras+checklist+'<p class="q">Status</p><div class="choice three" role="group" aria-label="'+st[0]+' status"><button type="button" class="alt g" data-v="ok" aria-pressed="false">Looks fine</button><button type="button" class="alt r" data-v="sus" aria-pressed="false">Something wrong</button><button type="button" class="alt u" data-v="unsure" aria-pressed="false">Not sure</button></div><div class="tip"><strong>Action:</strong> '+st[3]+'</div><div class="tip help"><strong>Not sure?</strong> Don\'t change settings. Review with a trusted person or use <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Security Checkup</a>.</div>';
+  d.innerHTML='<div class="sh"><i>'+(i+1)+'</i><span>'+st[0]+'</span></div><p class="mut small">'+st[2]+'</p>'+normal+helper+'<a class="btn block ghost" href="'+st[1]+'" target="_blank" rel="noopener noreferrer">Open page <span style="font-weight:400;margin-left:.4em;opacity:.85">(new tab)</span></a>'+extras+checklist+'<p class="q">Status</p><div class="choice three" role="group" aria-label="'+st[0]+' status"><button type="button" class="alt g" data-v="ok" aria-pressed="false">Looks fine</button><button type="button" class="alt r" data-v="sus" aria-pressed="false">Something wrong</button><button type="button" class="alt u" data-v="unsure" aria-pressed="false">Not sure</button></div><div class="tip"><strong>Action:</strong> '+st[3]+'</div><div class="tip help"><strong>Not sure?</strong> Don\'t change settings. Review with a trusted person or use <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Security Checkup</a>.</div>';
   d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const off=state.steps[i]===b.dataset.v;
     if(off)delete state.steps[i];
@@ -551,7 +570,7 @@ $('smb').onclick=()=>{
 
   if(todo.length)h+='<p class="small"><strong>Remaining:</strong> '+todo.map(t=>'<a href="'+t[1]+'">'+t[0]+'</a>').join(', ')+'.</p>';
   if(uns)h+='<p class="small"><strong>Unsure items ('+uns+'):</strong> Review with a trusted person or via <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Security Checkup</a>.</p>';
-  if(sus.length)h+='<h3>Recovery order</h3><ol><li>Switch to a trusted device.</li><li>Change your Google password.</li><li>Sign out of unknown devices.</li><li>Remove unknown apps, forwarding rules, filters, and delegates.</li><li>Enable passkeys/2FA and verify recovery email &amp; phone.</li><li>Locked out? Use <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener noreferrer">account recovery</a>.</li></ol><p><button type="button" class="block" id="gosos">Open emergency steps</button></p>';
+  if(sus.length)h+='<h3>Recovery order</h3><ol><li>Switch to a trusted device.</li><li>Change your Google password.</li><li>Sign out of unknown devices.</li><li>Remove unknown apps, forwarding rules, filters, and delegates.</li><li>Enable passkeys/2FA and verify recovery email &amp; phone.</li><li>Locked out? Use <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener noreferrer">account recovery</a>.</li></ol><p class="noprint"><button type="button" class="block" id="gosos">Open emergency steps</button></p>';
   else if(leak)h+='<h3>Recommended</h3><ol><li>Change your Google password and any reused passwords.</li><li>Confirm 2FA/passkeys are active.</li></ol>';
   else h+='<p class="small mut">Only Google sees real sign-in telemetry. Re-check every few months.</p>';
 
@@ -563,7 +582,7 @@ $('smb').onclick=()=>{
     catch(_){$('cpy').textContent='Use Print / PDF'}
   };
   $('prt').onclick=()=>window.print();
-  nav();$('smo').scrollIntoView({behavior:'smooth',block:'start'});
+  nav();$('smo').scrollIntoView({behavior:SMOOTH(),block:'start'});
 };
 
 let resetArmed=false,resetTimer;
@@ -578,7 +597,7 @@ $('rst').onclick=()=>{
   $('pwi').value='';$('pwr').className='msg';$('pwr').innerHTML='';$('smo').innerHTML='';
   document.querySelectorAll('#brc button,.step button').forEach(b=>{b.classList.remove('sel');b.setAttribute('aria-pressed','false')});
   document.querySelectorAll('.step').forEach((d,i)=>{d.dataset.s='';d.querySelector('.sh i').textContent=i+1});
-  upd();window.scrollTo({top:0,behavior:'smooth'});
+  upd();window.scrollTo({top:0,behavior:SMOOTH()});
 };
 
 $('pbl').onclick=()=>{
@@ -588,11 +607,28 @@ $('pbl').onclick=()=>{
   setTimeout(()=>{window.print();setTimeout(cleanup,1200)},30);
 };
 
-$('shr').onclick=async()=>{
-  const data={title:'Google Account Safety Check',text:'A free, private guide to check if your Google account is safe.',url:OFFICIAL_URL};
-  if(navigator.share){try{await navigator.share(data);return}catch(_){}}
-  try{await copyText(OFFICIAL_URL);$('shr').textContent='Link copied!'}catch(_){$('shr').textContent=OFFICIAL_URL}
-  setTimeout(()=>{if($('shr'))$('shr').textContent='Share this guide'},2500);
+const SHARE_TEXT='Is your Google account safe? A free, private step-by-step check:';
+(function(){
+  const u=encodeURIComponent(OFFICIAL_URL),t=encodeURIComponent(SHARE_TEXT),tu=encodeURIComponent(SHARE_TEXT+' '+OFFICIAL_URL);
+  const L=[
+    ['WhatsApp','https://wa.me/?text='+tu,1],
+    ['Facebook','https://www.facebook.com/sharer/sharer.php?u='+u,1],
+    ['Telegram','https://t.me/share/url?url='+u+'&text='+t,1],
+    ['X (Twitter)','https://twitter.com/intent/tweet?text='+t+'&url='+u,1],
+    ['Email','mailto:?subject='+encodeURIComponent('Google Account Safety Check')+'&body='+tu,0],
+    ['Text message','sms:?&body='+tu,0]
+  ];
+  $('sharegrid').innerHTML=L.map(x=>'<a class="btn ghost" href="'+x[1]+'"'+(x[2]?' target="_blank" rel="noopener noreferrer"':'')+'>'+x[0]+'</a>').join('');
+})();
+if(navigator.share){
+  $('shr').hidden=false;
+  $('shr').onclick=async()=>{
+    try{await navigator.share({title:'Google Account Safety Check',text:SHARE_TEXT,url:OFFICIAL_URL})}catch(_){}
+  };
+}
+$('cpl').onclick=async()=>{
+  try{await copyText(OFFICIAL_URL);$('cpl').textContent='Link copied!'}catch(_){$('cpl').textContent=OFFICIAL_URL}
+  setTimeout(()=>{$('cpl').textContent='Copy link'},2500);
 };
 
 if('IntersectionObserver' in window){
