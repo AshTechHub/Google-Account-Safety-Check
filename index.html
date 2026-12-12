@@ -15,23 +15,31 @@
 <meta name="twitter:card" content="summary">
 <meta property="og:url" content="https://ashtechhub.github.io/Google-Account-Safety-Check/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233d4fd1'%3E%3Cpath d='M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.5 13.5L7 12l1.41-1.41L10.5 12.67l5.09-5.09L17 9l-6.5 6.5z'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"Check if your Google account is safe","description":"A free, private, step-by-step guide to check for signs someone else may have accessed your Google account.","totalTime":"PT15M","tool":[{"@type":"HowToTool","name":"A phone or computer"},{"@type":"HowToTool","name":"Access to your recovery email and phone"}],"step":[{"@type":"HowToStep","name":"Check your password","text":"Use Google's Password Checkup, or check a password against known leaks. Only a partial hash is sent."},{"@type":"HowToStep","name":"Check your email for leaks","text":"Look up your Gmail address on Have I Been Pwned and report what you see."},{"@type":"HowToStep","name":"Audit account pages","text":"Review recent security alerts, signed-in devices, 2-step verification, recovery info, connected apps, and Gmail forwarding/filters."},{"@type":"HowToStep","name":"Review results","text":"Read your summary and follow the recovery order if anything looks wrong."}]}
+</script>
 <style>
 :root{color-scheme:light dark;--paper:#f6f7fa;--surf:#ffffff;--surf-2:#eef1f6;--seg-sel:#dfe5f2;--ink:#131720;--mut:#556070;--line:#dfe4ec;--acc:#3b4fd8;--acc-soft:rgba(59,79,216,.11);--on:#ffffff;--bad:#b42318;--badbg:#fdf1f0;--ok:#157f3b;--okbg:#eef8f2;--warn:#9a4a05;--warnbg:#fef7ea;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
 @media (prefers-color-scheme:dark){:root{--paper:#0c1018;--surf:#141923;--surf-2:#1b2230;--seg-sel:#090d14;--ink:#e7ecf5;--mut:#9aa5b8;--line:#263042;--acc:#8ea0ff;--acc-soft:rgba(142,160,255,.14);--on:#0c1018;--bad:#ff8f85;--badbg:#2b171b;--ok:#5dd68a;--okbg:#12281c;--warn:#f6be4f;--warnbg:#2b2210}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:86px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--navh,68px) + 56px)}
 body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
 main{max-width:640px;margin:0 auto;padding:18px max(14px,env(safe-area-inset-right)) 56px max(14px,env(safe-area-inset-left))}
 @media (min-width:700px){main{padding-top:36px}body{font-size:17px}}
 h1,h2{font-family:var(--serif);line-height:1.22;margin:0;letter-spacing:-.01em}
 h1{font-size:clamp(1.55rem,6vw,2.15rem)}h2{font-size:1.22rem}
-p{margin:.45em 0}.mut{color:var(--mut)}.small{font-size:.875rem}
+p{margin:.45em 0}.mut{color:var(--mut)}.small{font-size:.9rem}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--acc);color:var(--on);padding:10px 14px;border-radius:0 0 8px 0;z-index:100;text-decoration:none}
+.skip:focus{left:0}
 
 /* Hero */
 .hero{text-align:center;margin-bottom:16px}
 .logo{width:44px;height:44px;border-radius:13px;background:var(--acc-soft);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 28%,transparent);display:grid;place-items:center;margin:0 auto 10px}
 .lead{max-width:42ch;margin:.5em auto 0;color:var(--mut)}
 .note{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:12px;text-align:left;font-size:.9rem}
+.start-note{margin-top:12px}
+.one-thing{background:var(--okbg);border-color:color-mix(in srgb,var(--ok) 35%,transparent);color:var(--ink)}
 
 /* Segmented mode toggle */
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;padding:4px;background:var(--surf-2);border:1px solid var(--line);border-radius:13px}
@@ -44,8 +52,8 @@ p{margin:.45em 0}.mut{color:var(--mut)}.small{font-size:.875rem}
 .panic[aria-expanded="true"]{background:#c0261b;color:#fff;border-color:#c0261b}
 
 /* Sticky stepper */
-nav.stepper{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);padding:8px 0;margin:4px 0 12px;border-bottom:1px solid var(--line)}
-nav.stepper a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mut);font-size:.74rem;font-weight:600;padding:5px 2px;border-radius:9px}
+nav.stepper{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:8px 0;margin:4px 0 12px;border-bottom:1px solid var(--line)}
+nav.stepper a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--mut);font-size:.74rem;font-weight:600;padding:5px 2px;border-radius:9px;min-height:44px}
 nav.stepper b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);font-size:.82rem;transition:all .15s}
 nav.stepper a.cur{color:var(--ink)}nav.stepper a.cur b{border-color:var(--acc);color:var(--acc)}
 nav.stepper a.done b{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -79,8 +87,7 @@ input{width:100%;font:inherit;font-size:16px;min-height:48px;padding:11px 13px;b
 @media (max-width:440px){.actions{grid-template-columns:1fr}}
 .choice{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:8px;margin-top:8px}
 .choice button{height:100%}
-@media (max-width:360px){.choice{grid-template-columns:1fr}}
-.choice.three button:last-child{grid-column:1/-1}
+@media (max-width:360px){.choice,.choice.three{grid-template-columns:1fr}}
 .q{font-weight:600;margin:12px 0 0;font-size:.95rem}
 
 .msg{border-radius:11px;padding:11px 13px;margin-top:11px;border:1px solid transparent;font-size:.92rem}
@@ -88,6 +95,7 @@ input{width:100%;font:inherit;font-size:16px;min-height:48px;padding:11px 13px;b
 .msg.bad{background:var(--badbg);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
 .msg.ok{background:var(--okbg);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
 .msg.wait{background:var(--surf-2);border-color:var(--line);color:var(--mut)}
+.linkbtn{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;padding:0;min-height:0;text-decoration:underline;cursor:pointer}
 
 /* Quiet accordions */
 details.why{margin:10px 0;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:0 13px}
@@ -106,14 +114,17 @@ details.why p:last-child,details.why ol:last-child,details.why ul:last-child{mar
 .step[data-s=ok] .sh i{background:#15803d;color:#fff;border-color:#15803d}
 .step[data-s=sus] .sh i{background:#c0261b;color:#fff;border-color:#c0261b}
 .step[data-s=unsure] .sh i{background:#b45309;color:#fff;border-color:#b45309}
+.normal-hint{background:var(--surf-2);border-radius:8px;padding:8px 11px;margin-top:9px}
+.helper-say{display:none;background:var(--acc-soft);border-radius:8px;padding:8px 11px;margin-top:9px;font-size:.9rem}
+body.helper .helper-say{display:block}
 .tip{display:none;background:var(--badbg);color:var(--ink);border-left:3px solid var(--bad);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:.9rem}
-.step[data-s=sus] .tip:not(.help),.step[data-s=unsure] .help{display:block}
+.step[data-s=sus] .tip,.step[data-s=unsure] .tip.help{display:block}
 .tip.help{background:var(--warnbg);border-left-color:#b45309}
 
 #sos{border:1.5px solid color-mix(in srgb,var(--bad) 55%,transparent)}#sos ol{padding-left:1.25em}#sos li{margin:.5em 0;font-size:.92rem}
-.prog{position:sticky;top:var(--navh,68px);z-index:9;display:flex;align-items:center;gap:10px;margin:10px -18px 2px;padding:9px 18px;background:color-mix(in srgb,var(--surf) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.prog{position:sticky;top:var(--navh,68px);z-index:9;display:flex;align-items:center;gap:10px;margin:10px -18px 2px;padding:9px 18px;background:color-mix(in srgb,var(--surf) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 @media (min-width:700px){.prog{margin:10px -24px 2px;padding:9px 24px}}
-.bar{flex:1;height:7px;border-radius:99px;background:var(--surf-2);overflow:hidden}
+.bar{flex:1;height:7px;border-radius:99px;background:color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
 #pt{white-space:nowrap;font-weight:600;font-size:.84rem;color:var(--mut)}
 
@@ -137,34 +148,52 @@ section[hidden]{display:none}
 .choice.three button{min-height:52px;padding:8px 4px;font-size:.84rem;line-height:1.2}
 .choice button.alt{border-color:color-mix(in srgb,var(--ink) 30%,var(--line))}
 .step a.btn:first-of-type{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.step a.btn.block+a.btn.block{margin-top:8px}
 nav.stepper a.done b{color:var(--on)}
-.bar{background:color-mix(in srgb,var(--ink) 18%,transparent)}
-html{scroll-padding-top:calc(var(--navh,68px) + 56px)}
-@media (max-width:700px){nav.stepper{padding:5px 0;margin:2px 0 8px}nav.stepper b{width:22px;height:22px;font-size:.76rem}nav.stepper a{font-size:.7rem;gap:2px;padding:3px 2px}.prog{padding:6px 18px}.step{padding:12px 0}}.step a.btn.block+a.btn.block{margin-top:8px}
+@media (max-width:700px){nav.stepper{padding:5px 0;margin:2px 0 8px}nav.stepper b{width:22px;height:22px;font-size:.76rem}nav.stepper a{font-size:.7rem;gap:2px;padding:3px 2px;min-height:44px}.prog{padding:6px 18px}.step{padding:12px 0}}
 a{color:var(--acc)}
-footer{text-align:center;margin-top:20px;color:var(--mut)}footer p{margin:.35em 0;font-size:.83rem}footer a{font-weight:600}
+footer{text-align:center;margin-top:20px;color:var(--mut)}footer p{margin:.35em 0;font-size:.83rem}footer a,footer .linkbtn{font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{body>main>*:not(#sm){display:none!important}#sm .row,#sm .reset-wrap,#sm .actions,#sm .ch+p{display:none!important}.printonly{display:block!important}body{background:#fff;color:#000}section{border:0;padding:0}.verdict,.res .tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
 .warnbar{background:var(--badbg);color:var(--bad);border:1.5px solid var(--bad);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:.92rem;font-weight:600}.warnbar[hidden]{display:none}
 .rule{background:var(--warnbg);border-left:3px solid #b45309;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.9rem}
 .or{margin:12px 0 0}
 #trust ul{padding-left:1.25em}#trust li{margin:.55em 0;font-size:.93rem}
+
+/* Blank print checklist */
+#blank{display:none}
+#blank ol{padding-left:1.25em}#blank li{margin:.6em 0}
+
+@media print{
+  body>main>*:not(#sm):not(#blank){display:none!important}
+  #sm .row,#sm .reset-wrap,#sm .actions,#sm .ch+p{display:none!important}
+  .printonly{display:block!important}
+  body{background:#fff;color:#000}
+  section{border:0;padding:0}
+  .verdict,.res .tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.print-blank #sm{display:none!important}
+  body.print-blank #blank{display:block!important}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#pw">Skip to the checklist</a>
 <main>
 <div id="warnbar" class="warnbar" role="alert" hidden></div>
+<noscript><div class="warnbar" role="alert">The checklist and password check need JavaScript. The links to Google and Have I Been Pwned still work without it.</div></noscript>
 <header class="hero">
   <span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
   <h1>Is my Google account safe?</h1>
   <p class="lead">Four quick steps (~10 min) to spot signs someone else may have accessed your account.</p>
   <p class="note"><strong>Privacy first:</strong> Guided checklist, not a scanner. Nothing you type is saved. A password check sends only a partial hash, never the password.</p>
+  <p class="note start-note"><strong>Before you start:</strong> about 10–15 minutes for the full check. Keep this tab open — refreshing clears your answers. Repeat for each Google account you use, and have your recovery email &amp; phone handy.</p>
   <div class="seg" role="group" aria-label="Who is this check for?">
     <button type="button" class="sel" aria-pressed="true" data-m="me">For me</button>
     <button type="button" class="sel-off" aria-pressed="false" data-m="ot">Helping someone</button>
   </div>
   <p class="ot note"><strong>Helping someone?</strong> Use their device while they're signed in. Never ask for their password or 6-digit codes.</p>
   <button type="button" class="panic" id="panic" aria-expanded="false" aria-controls="sos">I think my account is hacked right now</button>
+  <p class="note one-thing"><strong>If you only do one thing:</strong> turn on <a href="https://myaccount.google.com/signinoptions/two-step-verification" target="_blank" rel="noopener noreferrer">2-Step Verification or passkeys</a>. It's free and blocks most account takeovers.</p>
 </header>
 
 <section id="sos" hidden>
@@ -190,22 +219,25 @@ footer{text-align:center;margin-top:20px;color:var(--mut)}footer p{margin:.35em 
 
 <section id="pw" data-step="pw">
   <div class="ch"><span class="num">1</span><h2>Is your password safe?</h2></div>
-  <p class="mut small">Checks against known breach lists. Only a 5-character hash prefix leaves your device.</p>
+  <p class="mut small">Checks against known breach lists. Only a 5-character hash prefix leaves your device — a scrambled fingerprint that can't be turned back into your password.</p>
   <details class="why">
     <summary>Why this check is private</summary>
     <p>Leaked passwords from other sites are often tried on Google. Your password is hashed locally (SHA-1) and never sent in full; nothing is stored.</p>
   </details>
   <div class="rule"><strong>General rule:</strong> don't type your passwords into websites you don't fully trust. Fake look-alike sites exist to steal them. <a href="#trust">Why this site is different</a></div>
-  <a class="btn block ghost" href="https://passwords.google.com/checkup" target="_blank" rel="noopener noreferrer">Safest: use Google's Password Checkup (type nothing)</a>
-  <p class="mut small or">Or check a password here (a current or old one):</p>
-  <label for="pwi">Password to check</label>
-  <div class="pwwrap">
-    <input type="password" id="pwi" autocomplete="new-password" data-1p-ignore data-lpignore="true" autocapitalize="off" spellcheck="false" enterkeyhint="go">
-    <button type="button" id="eye" class="eye" aria-label="Show password"></button>
-  </div>
-  <p class="mut small">Only type it if the address bar shows <strong>ashtechhub.github.io</strong>.</p>
-  <div class="row"><button type="button" id="pwb" class="block">Check my password</button></div>
-  <div id="pwr" class="msg" aria-live="polite"></div>
+  <a class="btn block" href="https://passwords.google.com/checkup" target="_blank" rel="noopener noreferrer">Use Google's Password Checkup (type nothing)</a>
+  <details class="why manual-pw">
+    <summary>Or check a password here (optional, advanced)</summary>
+    <p class="mut small">Only a 5-character hash prefix leaves your device. Nothing is stored.</p>
+    <label for="pwi">Password to check</label>
+    <div class="pwwrap">
+      <input type="password" id="pwi" autocomplete="new-password" autocorrect="off" data-1p-ignore data-lpignore="true" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-describedby="pwhint">
+      <button type="button" id="eye" class="eye" aria-label="Show password"></button>
+    </div>
+    <p class="mut small" id="pwhint">Only type it if the address bar shows <strong>ashtechhub.github.io</strong>.</p>
+    <div class="row"><button type="button" id="pwb" class="block">Check my password</button></div>
+    <div id="pwr" class="msg" aria-live="polite"></div>
+  </details>
   <a class="next" href="#br">Next: Email leaks →</a>
 </section>
 
@@ -228,8 +260,9 @@ footer{text-align:center;margin-top:20px;color:var(--mut)}footer p{margin:.35em 
 <section id="au" data-step="au">
   <div class="ch"><span class="num">3</span><h2>Look for break-in signs</h2></div>
   <p class="mut small">Switch to the right Google account (top-right avatar) before opening each link. Shortcut: <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Security Checkup</a>.</p>
+  <p class="small rule"><strong>Short on time?</strong> Do items 1, 2, and 3 first — they catch most break-ins. Links open in a new tab; come back to this tab when done.</p>
   <p class="ot small"><strong>Helper tip:</strong> Have them read what's on screen before changing anything.</p>
-  <p class="mut small">Work or school account? Your admin controls some of these pages, so ask your IT admin if one is missing.</p>
+  <p class="mut small">Work or school account? Your admin controls some of these pages, so ask your IT admin if one is missing. Repeat for each Google account you use.</p>
   <details class="why">
     <summary>What attackers leave behind</summary>
     <p>Unfamiliar sign-in alerts, rogue devices, swapped recovery info, unused OAuth apps, or hidden Gmail forwarding/filters.</p>
@@ -252,9 +285,10 @@ footer{text-align:center;margin-top:20px;color:var(--mut)}footer p{margin:.35em 
   <details class="why">
     <summary>Spot scam messages</summary>
     <ul>
-      <li>Legitimate teams won't ask for passwords or 6-digit codes.</li>
-      <li>Watch for fake urgency and verify sender addresses.</li>
-      <li>Open apps/sites directly instead of unexpected links.</li>
+      <li><strong>Google will never call you</strong> about your account or ask for a password or 6-digit code.</li>
+      <li><strong>Never install remote-access apps</strong> (AnyDesk, TeamViewer, etc.) for "support."</li>
+      <li>Legitimate teams won't ask for passwords or codes. Verify sender addresses and avoid fake urgency.</li>
+      <li>Open apps and sites directly instead of tapping unexpected links.</li>
     </ul>
   </details>
   <details class="why">
@@ -268,6 +302,7 @@ footer{text-align:center;margin-top:20px;color:var(--mut)}footer p{margin:.35em 
     <summary>Use unique passwords</summary>
     <p>Use a password manager (such as <a href="https://passwords.google.com" target="_blank" rel="noopener noreferrer">Google Password Manager</a>) so one breach can't chain into others.</p>
   </details>
+  <div class="row"><button type="button" id="pbl" class="alt block">Print a blank checklist</button></div>
 </section>
 
 <section id="trust">
@@ -280,13 +315,30 @@ footer{text-align:center;margin-top:20px;color:var(--mut)}footer p{margin:.35em 
     <li><strong>Readable:</strong> right-click and choose View source, or read it on <a href="https://github.com/AshTechHub/Google-Account-Safety-Check" target="_blank" rel="noopener noreferrer">GitHub</a>.</li>
     <li><strong>Browser-enforced limit:</strong> the page's security policy lets it contact only one outside service (the Pwned Passwords API). Your password is hashed on your device and only the first 5 characters of the hash are sent.</li>
     <li><strong>You can skip typing:</strong> steps 2 to 4 never ask for a password, and step 1 offers Google's own Password Checkup instead.</li>
+    <li><strong>Share and copy are user-initiated:</strong> nothing leaves your device until you press those buttons.</li>
   </ul>
   <p class="mut small">A website can't prove its own honesty, and no outside tool can prove your account is safe. Only Google sees your real sign-in activity.</p>
+  <p class="small mut">Google occasionally moves these pages. If a link fails, use <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Security Checkup</a> and please report it. Links checked: <span id="revdate">—</span>.</p>
+</section>
+
+<section id="blank" aria-hidden="true">
+  <h1>Google Account Safety Check — blank checklist</h1>
+  <p class="small">Print this and tick as you go. Only Google sees real sign-in activity.</p>
+  <ol>
+    <li>Recent security alerts — any sign-in from an unfamiliar place or time? &nbsp; ☐ No &nbsp; ☐ Yes</li>
+    <li>Signed-in devices — any device you don't recognize? &nbsp; ☐ No &nbsp; ☐ Yes</li>
+    <li>2-step verification &amp; passkeys — all factors yours? &nbsp; ☐ No &nbsp; ☐ Yes</li>
+    <li>Recovery email &amp; phone — both yours? &nbsp; ☐ No &nbsp; ☐ Yes</li>
+    <li>Connected apps &amp; sites — all recognized? &nbsp; ☐ No &nbsp; ☐ Yes</li>
+    <li>Gmail forwarding &amp; filters — nothing unknown? &nbsp; ☐ No &nbsp; ☐ Yes</li>
+  </ol>
+  <p>If any answer is "Yes": change your password, sign out unknown devices, remove unknown access, turn on 2FA/passkeys, and verify your recovery info.</p>
+  <p class="small">https://ashtechhub.github.io/Google-Account-Safety-Check/</p>
 </section>
 
 <footer>
   <p>By <strong>AshMade</strong> · <a href="https://github.com/AshTechHub/Google-Account-Safety-Check" target="_blank" rel="noopener noreferrer">Source</a></p>
-  <p><a href="#trust">Why trust this site?</a></p>
+  <p><a href="#trust">Why trust this site?</a> · <button type="button" id="shr" class="linkbtn">Share this guide</button></p>
   <p>Verify URL: <strong>ashtechhub.github.io/Google-Account-Safety-Check</strong></p>
   <p>Independent guide; not affiliated with Google or Have I Been Pwned.</p>
 </footer>
@@ -299,7 +351,9 @@ const EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="c
 const EYEOFF='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 $('eye').innerHTML=EYE;
 const OFFICIAL_HOST='ashtechhub.github.io',OFFICIAL_URL='https://ashtechhub.github.io/Google-Account-Safety-Check/';
+const LINKS_REVIEWED='2025-12';
 const today=()=>new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+$('revdate').textContent=new Date(LINKS_REVIEWED+'-01T00:00:00').toLocaleDateString(undefined,{year:'numeric',month:'long'});
 (function(){
   const h=location.hostname.toLowerCase(),framed=window.top!==window.self;
   if(!framed&&(h===OFFICIAL_HOST||h===''||h==='localhost'||h==='127.0.0.1'))return;
@@ -342,6 +396,16 @@ $('eye').onclick=()=>{
   $('eye').setAttribute('aria-label',s?'Hide password':'Show password');
 };
 
+async function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return}
+  const ta=document.createElement('textarea');
+  ta.value=t;ta.setAttribute('readonly','');
+  ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')}catch(_){}
+  finally{ta.remove()}
+}
+
 async function sha1(t){
   const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(t));
   return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
@@ -353,7 +417,7 @@ $('pwb').onclick=async()=>{
   if(!v){say('wait','Enter a password first.');return}
   say('wait','Checking…');
   state.pwErr=false;state.pw=null;
-  if(!(window.crypto&&crypto.subtle)){state.pwErr=true;say('bad',"Your browser blocked the password check here (it needs a secure https page). Open the official site and try again, or use Google's Password Checkup above.");$('pwi').value='';nav();return}
+  if(!(window.crypto&&crypto.subtle)){state.pwErr=true;say('bad',"Your browser blocked the password check here (it needs a secure https page). Open the official site and try again, or use Google's Password Checkup above.");nav();return}
   const ac=new AbortController();setTimeout(()=>ac.abort(),10000);
   try{
     const h=await sha1(v),pre=h.slice(0,5),suf=h.slice(5);
@@ -362,16 +426,19 @@ $('pwb').onclick=async()=>{
     let n=0;
     for(const l of(await r.text()).split('\n')){
       const[x,c]=l.trim().split(':');
-      if(x===suf)n=+c;
+      if(x===suf)n=Number(c)||0;
     }
     state.pw=n;
     if(n>0)say('bad','<strong>Found in leaks</strong> ('+n.toLocaleString()+'×). Retire it everywhere and <a href="https://myaccount.google.com/signinoptions/password" target="_blank" rel="noopener noreferrer">change your Google password</a>.');
     else say('ok','<strong>Not in known leaks.</strong> Still use a unique, long passphrase and avoid reusing it.');
+    $('pwi').value='';
   }catch(_){
     state.pwErr=true;
-    say('bad','Could not reach the breach service. Check your connection and retry.');
+    say('bad','Could not reach the breach service. Check your connection and <button type="button" class="linkbtn" id="pwretry">retry</button>.');
+    const rt=document.getElementById('pwretry');
+    if(rt)rt.onclick=()=>{say('wait','Retrying…');$('pwb').click()};
   }
-  $('pwi').value='';$('pwi').type='password';$('eye').innerHTML=EYE;$('eye').setAttribute('aria-label','Show password');
+  $('pwi').type='password';$('eye').innerHTML=EYE;$('eye').setAttribute('aria-label','Show password');
   nav();
 };
 $('pwi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('pwb').click()}});
@@ -388,12 +455,12 @@ document.querySelectorAll('#brc button').forEach(b=>b.onclick=()=>{
 });
 
 const STEPS=[
-  ['Recent security alerts','https://myaccount.google.com/notifications','Check for sign-in alerts from unfamiliar locations or times.','Follow Google\'s prompts to secure the account, then rotate your password.'],
-  ['Signed-in devices','https://myaccount.google.com/device-activity','Look for any phone, tablet, or computer you don\'t recognize.','Open the unknown device and choose Sign out.'],
-  ['2-step verification & passkeys','https://myaccount.google.com/signinoptions/two-step-verification','Confirm 2FA is active and every listed phone, key, or app is yours.','Remove any unfamiliar factor immediately.'],
-  ['Recovery email & phone','https://myaccount.google.com/recovery/email','Attackers often swap recovery contacts to regain access. Check both your recovery email and your recovery phone.','Restore your own email and phone number.',[['Open recovery phone','https://myaccount.google.com/signinoptions/rescuephone']]],
-  ['Connected apps & sites','https://myaccount.google.com/connections','Spot third-party access you no longer recognize or need.','Select the entry and remove access.'],
-  ['Gmail forwarding & filters','https://mail.google.com/mail/#settings/fwdandpop','Best in desktop view. Open Settings → See all settings, then go through the list below.','Delete unknown forwarding addresses, auto-delete rules, or delegates.',[],['Forwarding and POP/IMAP: no forwarding address you don\'t know','Filters and Blocked Addresses: no rule that deletes or forwards mail','Accounts: no unknown "Send mail as" address','Grant access to your account: no unknown delegates','Bottom of your inbox: tap Details next to Last account activity']]
+  ['Recent security alerts','https://myaccount.google.com/notifications','Check for sign-in alerts from unfamiliar locations or times.','Follow Google\'s prompts to secure the account, then rotate your password.',null,null,'Say: "Let\'s look for alerts from places or times you don\'t recognize."'],
+  ['Signed-in devices','https://myaccount.google.com/device-activity','Look for any phone, tablet, or computer you don\'t recognize.','Open the unknown device and choose Sign out.',null,null,'Say: "Point out any device you don\'t remember using."'],
+  ['2-step verification & passkeys','https://myaccount.google.com/signinoptions/two-step-verification','Confirm 2FA is active and every listed phone, key, or app is yours.','Remove any unfamiliar factor immediately.',null,null,'Say: "Make sure every phone or key listed is yours."'],
+  ['Recovery email & phone','https://myaccount.google.com/recovery/email','Attackers often swap recovery contacts to regain access. Check both your recovery email and your recovery phone.','Restore your own email and phone number.',[['Open recovery phone','https://myaccount.google.com/signinoptions/rescuephone']],null,'Say: "These are used if you\'re locked out — both should be yours."'],
+  ['Connected apps & sites','https://myaccount.google.com/connections','Spot third-party access you no longer recognize or need.','Select the entry and remove access.',null,null,'Say: "These apps can access your account. Remove ones you don\'t recognize."'],
+  ['Gmail forwarding & filters','https://mail.google.com/mail/#settings/fwdandpop','Best in desktop view. Open Settings → See all settings, then go through the list below.','Delete unknown forwarding addresses, auto-delete rules, or delegates.',null,['Forwarding and POP/IMAP: no forwarding address you don\'t know','Filters and Blocked Addresses: no rule that deletes or forwards mail','Accounts: no unknown "Send mail as" address','Grant access to your account: no unknown delegates','Bottom of your inbox: tap Details next to Last account activity'],'Say: "Check forwarding and filters — scammers hide copies of your mail there."']
 ];
 const NORMAL=[
   'Your own recent logins are normal; unknown regions or devices warrant action.',
@@ -407,7 +474,12 @@ const NORMAL=[
 STEPS.forEach((st,i)=>{
   const d=document.createElement('div');
   d.className='step';
-  d.innerHTML='<div class="sh"><i>'+(i+1)+'</i><span>'+st[0]+'</span></div><p class="mut small">'+st[2]+'</p><a class="btn block ghost" href="'+st[1]+'" target="_blank" rel="noopener noreferrer">Open page</a>'+(st[4]||[]).map(x=>'<a class="btn block ghost" href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>').join('')+(st[5]?'<details class="why"><summary>What to check</summary><ul>'+st[5].map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'')+'<p class="q">Status</p><div class="choice three" role="group" aria-label="'+st[0]+' status"><button type="button" class="alt g" data-v="ok" aria-pressed="false">Looks fine</button><button type="button" class="alt r" data-v="sus" aria-pressed="false">Something wrong</button><button type="button" class="alt u" data-v="unsure" aria-pressed="false">Not sure</button></div><div class="tip"><strong>Action:</strong> '+st[3]+'</div><div class="tip help"><strong>Guidance:</strong> '+NORMAL[i]+'</div>';
+  d.id='step-'+i;
+  const helper=st[6]?'<p class="helper-say"><strong>Helper:</strong> '+st[6]+'</p>':'';
+  const normal='<p class="small normal-hint"><strong>What\'s normal:</strong> '+NORMAL[i]+'</p>';
+  const extras=(st[4]||[]).map(x=>'<a class="btn block ghost" href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>').join('');
+  const checklist=st[5]?'<details class="why"><summary>What to check</summary><ul>'+st[5].map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'';
+  d.innerHTML='<div class="sh"><i>'+(i+1)+'</i><span>'+st[0]+'</span></div><p class="mut small">'+st[2]+'</p>'+normal+helper+'<a class="btn block ghost" href="'+st[1]+'" target="_blank" rel="noopener noreferrer">Open page <span class="mut" style="font-weight:400">(new tab)</span></a>'+extras+checklist+'<p class="q">Status</p><div class="choice three" role="group" aria-label="'+st[0]+' status"><button type="button" class="alt g" data-v="ok" aria-pressed="false">Looks fine</button><button type="button" class="alt r" data-v="sus" aria-pressed="false">Something wrong</button><button type="button" class="alt u" data-v="unsure" aria-pressed="false">Not sure</button></div><div class="tip"><strong>Action:</strong> '+st[3]+'</div><div class="tip help"><strong>Not sure?</strong> Don\'t change settings. Review with a trusted person or use <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Security Checkup</a>.</div>';
   d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const off=state.steps[i]===b.dataset.v;
     if(off)delete state.steps[i];
@@ -416,7 +488,6 @@ STEPS.forEach((st,i)=>{
     d.dataset.s=off?'':b.dataset.v;
     d.querySelector('.sh i').textContent=off?i+1:b.dataset.v==='ok'?'✓':b.dataset.v==='sus'?'!':'?';
     upd();
-    if(!off&&b.dataset.v==='ok'){const nx=d.nextElementSibling;if(nx&&nx.classList.contains('step'))setTimeout(()=>nx.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}),250)}
   });
   $('steps').appendChild(d);
 });
@@ -441,6 +512,8 @@ function nav(){
     a.classList.toggle('view',isView);
     a.classList.toggle('cur',!state.activeSection&&i===first);
     a.setAttribute('aria-label',a.dataset.label+(done[i]?' (done)':''));
+    if(!state.activeSection&&i===first)a.setAttribute('aria-current','step');
+    else a.removeAttribute('aria-current');
   });
 }
 
@@ -478,26 +551,48 @@ $('smb').onclick=()=>{
 
   if(todo.length)h+='<p class="small"><strong>Remaining:</strong> '+todo.map(t=>'<a href="'+t[1]+'">'+t[0]+'</a>').join(', ')+'.</p>';
   if(uns)h+='<p class="small"><strong>Unsure items ('+uns+'):</strong> Review with a trusted person or via <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Security Checkup</a>.</p>';
-  if(sus.length)h+='<h3>Recovery order</h3><ol><li>Switch to a trusted device.</li><li>Change your Google password.</li><li>Sign out of unknown devices.</li><li>Remove unknown apps, forwarding rules, filters, and delegates.</li><li>Enable passkeys/2FA and verify recovery email &amp; phone.</li><li>Locked out? Use <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener noreferrer">account recovery</a>.</li></ol>';
+  if(sus.length)h+='<h3>Recovery order</h3><ol><li>Switch to a trusted device.</li><li>Change your Google password.</li><li>Sign out of unknown devices.</li><li>Remove unknown apps, forwarding rules, filters, and delegates.</li><li>Enable passkeys/2FA and verify recovery email &amp; phone.</li><li>Locked out? Use <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener noreferrer">account recovery</a>.</li></ol><p><button type="button" class="block" id="gosos">Open emergency steps</button></p>';
   else if(leak)h+='<h3>Recommended</h3><ol><li>Change your Google password and any reused passwords.</li><li>Confirm 2FA/passkeys are active.</li></ol>';
   else h+='<p class="small mut">Only Google sees real sign-in telemetry. Re-check every few months.</p>';
 
   h+='<div class="actions"><button type="button" class="alt" id="cpy">Copy summary</button><button type="button" class="alt" id="prt">Print / PDF</button></div>';
   $('smo').innerHTML=h;
+  const gs=document.getElementById('gosos');if(gs)gs.onclick=()=>sosT(true);
   $('cpy').onclick=async()=>{
-    try{await navigator.clipboard.writeText(buildPlainText(lvl,ttl,sub,sus,uns,left));$('cpy').textContent='Copied!';setTimeout(()=>{if($('cpy'))$('cpy').textContent='Copy summary'},2000)}
+    try{await copyText(buildPlainText(lvl,ttl,sub,sus,uns,left));$('cpy').textContent='Copied!';setTimeout(()=>{if($('cpy'))$('cpy').textContent='Copy summary'},2000)}
     catch(_){$('cpy').textContent='Use Print / PDF'}
   };
   $('prt').onclick=()=>window.print();
   nav();$('smo').scrollIntoView({behavior:'smooth',block:'start'});
 };
 
+let resetArmed=false,resetTimer;
 $('rst').onclick=()=>{
+  if(!resetArmed){
+    resetArmed=true;$('rst').textContent='Tap again to confirm reset';$('rst').classList.add('sel');
+    resetTimer=setTimeout(()=>{resetArmed=false;$('rst').textContent='Reset all answers';$('rst').classList.remove('sel')},4000);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;$('rst').textContent='Reset all answers';$('rst').classList.remove('sel');
   state.pw=null;state.pwErr=false;state.breach=null;state.steps={};state.shown=false;
   $('pwi').value='';$('pwr').className='msg';$('pwr').innerHTML='';$('smo').innerHTML='';
   document.querySelectorAll('#brc button,.step button').forEach(b=>{b.classList.remove('sel');b.setAttribute('aria-pressed','false')});
   document.querySelectorAll('.step').forEach((d,i)=>{d.dataset.s='';d.querySelector('.sh i').textContent=i+1});
   upd();window.scrollTo({top:0,behavior:'smooth'});
+};
+
+$('pbl').onclick=()=>{
+  document.body.classList.add('print-blank');
+  const cleanup=()=>document.body.classList.remove('print-blank');
+  window.addEventListener('afterprint',cleanup,{once:true});
+  setTimeout(()=>{window.print();setTimeout(cleanup,1200)},30);
+};
+
+$('shr').onclick=async()=>{
+  const data={title:'Google Account Safety Check',text:'A free, private guide to check if your Google account is safe.',url:OFFICIAL_URL};
+  if(navigator.share){try{await navigator.share(data);return}catch(_){}}
+  try{await copyText(OFFICIAL_URL);$('shr').textContent='Link copied!'}catch(_){$('shr').textContent=OFFICIAL_URL}
+  setTimeout(()=>{if($('shr'))$('shr').textContent='Share this guide'},2500);
 };
 
 if('IntersectionObserver' in window){
@@ -508,7 +603,8 @@ if('IntersectionObserver' in window){
       if(en.isIntersecting)visible.add(id);
       else visible.delete(id);
     });
-    state.activeSection=[...visible][0]||null;
+    const arr=[...visible].map(s=>document.querySelector(s)).filter(Boolean).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);
+    state.activeSection=arr.length?'#'+arr[0].id:null;
     nav();
   },{rootMargin:'-25% 0px -55% 0px'});
   document.querySelectorAll('section[data-step]').forEach(s=>io.observe(s));
