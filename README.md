@@ -15,7 +15,14 @@ A free, simple guide to help you check whether your Google account may be compro
 3. **Google account audit:** a six-step checklist (recent activity, signed-in devices, 2-step verification, recovery email and phone, connected apps, Gmail forwarding, filters and delegates). Each step shows what is normal before asking for a decision, and a "short on time" note points to the three items that catch most break-ins.
 4. **Summary and action plan:** a plain-language recap, a copyable summary, a print view that shows only the results, a print-only blank checklist, and a recovery checklist if anything looks wrong.
 
-Also includes a **Helper mode** (for walking someone else through their own device, with a short script per step), an **Emergency steps** drawer for accounts that appear hacked right now, a **Share this guide** panel (the system share sheet where available, which includes Instagram, plus direct WhatsApp, Facebook, Telegram, X, email and text links, and a copy-link button; all share only the official URL), a **skip link**, and a `<noscript>` notice.
+Also includes a **Helper mode** (for walking someone else through their own device, with a short script per step), an **Emergency steps** drawer for accounts that appear hacked right now, a **Share button in the top bar** that opens a share sheet (the system share sheet where available, which includes Instagram, plus direct WhatsApp, Telegram, Facebook, X, email and text links, and a copy-link button; all share only the official URL), a **skip link**, and a `<noscript>` notice.
+
+## Layout
+
+- **Top bar:** the name on the left and a Share button on the right, always in reach. After the intro scrolls away, a compact 4-step tracker appears under it, with a thin overall progress line.
+- **Calm intro:** one clear "Start the check" button, a quiet emergency button, and the extra notes tucked into "Before you start".
+- **One step at a time:** the six account checks are collapsible rows. Marking one moves you to the next, so the page stays short.
+- **Still one page:** one static file, no extra pages or scripts.
 
 ## Don't type passwords into sites you don't trust
 
@@ -28,7 +35,7 @@ As a general rule, never type a password into a website you don't fully trust. W
 - **Readable:** open `index.html` (or View source in your browser) and read exactly what it does.
 - **Enforced by your browser:** a Content-Security-Policy in the page limits it to contacting one outside service, `api.pwnedpasswords.com`. Passwords are hashed in your browser and only the first 5 characters of the hash are sent (the k-anonymity method).
 - **You can skip typing:** the page offers Google's Password Checkup first, and steps 2 to 4 never ask for a password.
-- **Share and copy are user-initiated:** nothing leaves the device until those buttons are pressed.
+- **Share and copy are user-initiated:** nothing leaves the device until the Share or Copy buttons are pressed.
 
 A website can't prove its own honesty, so don't rely on this page alone: check the address bar, and prefer the no-typing option if in doubt.
 
