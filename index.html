@@ -115,14 +115,19 @@ input{width:100%;font:inherit;font-size:16px;min-height:50px;padding:11px 13px;b
 .linkbtn{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;padding:0;min-height:0;text-decoration:underline;cursor:pointer}
 
 /* Quiet accordions: no boxes inside boxes */
-details.why{margin:12px 0 0;border-top:1px solid var(--line)}
-details.why summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer;list-style:none}
+details.why{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--surf-2);overflow:hidden;transition:border-color .15s}
+details.why[open]{border-color:var(--acc)}
+details.why summary{min-height:56px;display:flex;align-items:center;gap:11px;padding:8px 12px 8px 14px;font-size:.97rem;font-weight:650;color:var(--ink);cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
 details.why summary::-webkit-details-marker{display:none}
-details.why summary::after,details.fold>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translateY(-2px);transition:transform .2s;margin-right:4px}
-details.why[open]>summary::after,details.fold[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+details.why summary:hover{background:var(--acc-soft)}
+details.why summary::before{content:"i";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc);border:1.5px solid var(--acc);font:italic 700 .95rem/1 Georgia,serif}
+details.why summary::after,details.fold>summary::after{content:"Show";flex:none;margin-left:auto;padding:6px 13px;border-radius:999px;background:var(--acc);color:var(--on);font:700 .78rem/1 system-ui,sans-serif;letter-spacing:.02em}
+details.why[open]>summary::after,details.fold[open]>summary::after{content:"Hide";background:var(--surf);color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+details.why>*:not(summary){margin-left:14px;margin-right:14px}
+details.why>ul,details.why>ol{padding-left:1.25em}
 details.why p,details.why ol,details.why ul{font-size:.93rem;color:var(--mut)}
 details.why p:last-child,details.why ol:last-child,details.why ul:last-child{margin-bottom:12px}
-details.fold>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-family:var(--serif);font-size:1.28rem;font-weight:700;line-height:1.2}
+details.fold>summary{min-height:48px;display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;font-family:var(--serif);font-size:1.28rem;font-weight:700;line-height:1.2}
 details.fold>summary::-webkit-details-marker{display:none}
 
 /* Step 3: one step open at a time */
