@@ -22,7 +22,7 @@ Also includes a **Helper mode** (for walking someone else through their own devi
 - **Top bar:** the name on the left and a Share button on the right, always in reach. After the intro scrolls away, a compact 4-step tracker appears under it, with a thin overall progress line.
 - **Calm intro:** one clear "Start the check" button, a quiet emergency button, and the extra notes tucked into "Before you start".
 - **One step at a time:** the six account checks are collapsible rows. Marking one moves you to the next, so the page stays short.
-- **Still one page:** one static file, no extra pages or scripts.
+- **Still one page:** one static page. The only extra file is `og-image.png`, the preview picture shown when the link is shared.
 
 ## Don't type passwords into sites you don't trust
 
@@ -44,11 +44,17 @@ A website can't prove its own honesty, so don't rely on this page alone: check t
 - Nothing you type is stored.
 - There is no tracking and no analytics.
 
+## Files
+
+- `index.html`: the whole site (page, styles and script in one file).
+- `og-image.png`: the 1200×630 preview image used by `og:image` when the link is shared. Keep it in the same folder as `index.html` on GitHub Pages.
+- `README.md`, `SECURITY.md`, `LICENSE`: documentation and licence.
+
 ## Run it yourself
 
 Download `index.html` and open it in a modern browser. No install or build step is needed. The password check needs an internet connection and a secure context, so it works most reliably over HTTPS or a local static server (for example `python3 -m http.server`) rather than `file://`.
 
-If you host your own copy, change `OFFICIAL_HOST` and `OFFICIAL_URL` near the top of the script, or visitors will see the "not the official address" warning. Also update `LINKS_REVIEWED` when you re-check Google's settings URLs (shown as "Links checked: …" in the trust section). The MIT license lets you copy and modify this, as long as the copyright notice stays.
+If you host your own copy, also update the `og:image` and `twitter:image` addresses in the page head. Change `OFFICIAL_HOST` and `OFFICIAL_URL` near the top of the script, or visitors will see the "not the official address" warning. Also update `LINKS_REVIEWED` when you re-check Google's settings URLs (shown as "Links checked: …" in the trust section). The MIT license lets you copy and modify this, as long as the copyright notice stays.
 
 ## Limitations
 
