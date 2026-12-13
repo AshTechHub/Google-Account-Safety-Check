@@ -10,7 +10,7 @@
 - It is a single static page with no server, login or database.
 - A Content-Security-Policy limits the page to contacting `api.pwnedpasswords.com`.
 - Passwords are hashed in your browser, and only the first 5 characters of the hash are sent. The password itself is never sent or saved.
-- Your answers are kept only in your browser's session storage for that tab and are never sent anywhere. They are cleared by **Reset all answers** or by closing the tab.
+- Your answers are kept only in your browser's session storage for that tab and are never sent anywhere. They are cleared by **Start over** or by closing the tab.
 - The Share and Copy buttons only run when you press them; nothing leaves the device otherwise.
 - There is no tracking, analytics or cookies.
 

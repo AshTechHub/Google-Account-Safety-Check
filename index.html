@@ -154,6 +154,9 @@ main{padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom))}
   display:flex;align-items:center;justify-content:center;gap:8px;
   min-height:44px;color:var(--bad);font-weight:700;text-decoration:none;font-size:.98rem;
 }
+.reset-wrap{margin:8px 0 12px}
+.reset-row{display:flex;justify-content:center;margin:6px 0 0}
+.quiet-reset{background:none;border:0;color:var(--mut);min-height:44px;padding:0 4px;font-size:.98rem;font-weight:700;box-shadow:none}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 0;padding:4px;background:var(--surf-2);border:1px solid var(--line);border-radius:14px}
 .seg button{min-height:44px;padding:6px 8px;border:0;border-radius:11px;background:transparent;color:var(--mut);font-size:.95rem;font-weight:700;box-shadow:none}
 .seg button.sel{background:var(--surf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -255,7 +258,6 @@ input:focus{border-color:var(--acc);outline:none}
 @media (max-width:380px){.actions{grid-template-columns:1fr}}
 #smo ol{padding-left:1.2em;margin:.4em 0 0}
 #smo li{margin:.45em 0}
-.reset-wrap{margin:8px 0 12px}
 
 footer{margin:8px 0 12px;color:var(--mut);font-size:.88rem}
 footer p{margin:.35em 0}
@@ -356,6 +358,18 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
     </ul>
   </noscript>
 
+  <details class="why">
+    <summary>Before you start</summary>
+    <ul>
+      <li>This is a checklist you fill in. It is not a scanner, and it cannot sign in to Google for you.</li>
+      <li>A clear result does not prove the account is safe. Only Google sees real sign-in history.</li>
+      <li>Your answers stay in this browser tab until you reset or close the tab. They are not sent anywhere.</li>
+      <li>Switch to the right Google account first. Tap your photo in the corner of Google.</li>
+      <li>Work or school account? An admin controls some of these pages. Ask them if a page is missing.</li>
+      <li>Repeat the check for every Google account you use.</li>
+    </ul>
+  </details>
+
   <h2 class="glabel" id="checks">Start here</h2>
   <p class="gnote">These three catch most break-ins.</p>
   <div class="group" id="group-start">
@@ -404,18 +418,9 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
       <span class="card-end"><span class="chip" data-chip="mail">Not yet</span><span class="chev" aria-hidden="true"></span></span>
     </a>
   </div>
-
-  <details class="why">
-    <summary>Before you start</summary>
-    <ul>
-      <li>This is a checklist you fill in. It is not a scanner, and it cannot sign in to Google for you.</li>
-      <li>A clear result does not prove the account is safe. Only Google sees real sign-in history.</li>
-      <li>Your answers stay in this browser tab until you reset or close the tab. They are not sent anywhere.</li>
-      <li>Switch to the right Google account first. Tap your photo in the corner of Google.</li>
-      <li>Work or school account? An admin controls some of these pages. Ask them if a page is missing.</li>
-      <li>Repeat the check for every Google account you use.</li>
-    </ul>
-  </details>
+  <div class="reset-row">
+  <button type="button" class="quiet-reset" data-reset data-label="Start over" data-autohide hidden>Start over</button>
+  </div>
 
   <details class="why">
     <summary>After the check</summary>
@@ -639,7 +644,7 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
     <h2 id="h-results">Your results</h2>
     <p class="lead2">Change any check, then come back. This updates on its own.</p>
     <div id="smo" aria-live="polite"></div>
-    <div class="reset-wrap noprint"><button type="button" class="alt block" id="rst">Reset all answers</button></div>
+    <div class="reset-wrap noprint"><button type="button" class="alt block" data-reset data-label="Reset all answers">Reset all answers</button></div>
   </div>
 </div>
 
@@ -855,6 +860,8 @@ function paint(opts){
   else{sub.textContent='checked';sub.className=''}
   const left=ORDER.filter(id=>!isChecked(id));
   $('go-label').textContent=left.length===0?'See your results':left.length===ORDER.length?'Check everything':'Continue';
+  const nothing=n===0&&state.pwg===null&&state.breach===null&&state.pw===null;
+  document.querySelectorAll('[data-reset][data-autohide]').forEach(b=>{b.hidden=nothing});
   $('dock').hidden=false;
   renderResults();
   if(!opts||opts.save!==false)save();
@@ -1036,21 +1043,22 @@ function renderResults(){
 }
 
 let resetArmed=false,resetTimer;
-$('rst').onclick=()=>{
+const RST=[...document.querySelectorAll('[data-reset]')];
+function rstLabels(armed){RST.forEach(b=>{b.textContent=armed?'Tap again to clear answers':b.dataset.label})}
+RST.forEach(btn=>btn.onclick=()=>{
   if(!resetArmed){
-    resetArmed=true;
-    $('rst').textContent='Tap again to reset';
-    resetTimer=setTimeout(()=>{resetArmed=false;$('rst').textContent='Reset all answers'},4000);
+    resetArmed=true;rstLabels(true);
+    resetTimer=setTimeout(()=>{resetArmed=false;rstLabels(false)},4000);
     return;
   }
-  clearTimeout(resetTimer);resetArmed=false;$('rst').textContent='Reset all answers';
+  clearTimeout(resetTimer);resetArmed=false;rstLabels(false);
   state.pwg=null;state.pw=null;state.pwErr=false;state.breach=null;state.answers={};
   $('pwi').value='';$('pwr').className='msg';$('pwr').textContent='';
   paint({save:true});
   if((location.hash||'#home')!=='#home')location.hash='#home';
   else route();
   announce('Answers reset.');
-};
+});
 
 $('pbl').onclick=()=>{
   document.body.classList.add('print-blank');

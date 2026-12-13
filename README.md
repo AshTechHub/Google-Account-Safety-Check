@@ -62,7 +62,7 @@ A website can't prove its own honesty, so don't rely on this page alone: check t
 ## Privacy
 
 - A password you type is never saved. It is cleared after the check.
-- Your answers (fine, wrong, not sure) are kept only in your browser's session storage so a refresh doesn't lose them. They stay in that tab, are never sent anywhere, and are cleared when you press **Reset all answers** or close the tab.
+- Your answers (fine, wrong, not sure) are kept only in your browser's session storage so a refresh doesn't lose them. They stay in that tab, are never sent anywhere, and are cleared when you press **Start over** or close the tab.
 - There is no tracking, no analytics and no cookies.
 
 ## Files
