@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://api.pwnedpasswords.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Is my Google account safe?</title>
-<meta name="description" content="A free, private checklist to see if someone else may have used your Google account. Open any check — password, devices, 2-step verification — or do them all. Nothing you type is saved.">
-<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="description" content="A free, private checklist to see if someone else may have used your Google account. Open any check (password, devices, 2-Step Verification) or do them all. Nothing you type is saved.">
+<meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1220" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ashtechhub.github.io/Google-Account-Safety-Check/">
+<meta property="og:site_name" content="Account Safety Check">
 <meta property="og:title" content="Is my Google account safe?">
 <meta property="og:description" content="A free, private checklist for signs that someone else may have accessed your Google account.">
 <meta property="og:type" content="website">
@@ -17,6 +20,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Is my Google account safe? A free, private, step-by-step check.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is my Google account safe?">
+<meta name="twitter:description" content="A free, private, step-by-step check for signs that someone else has accessed your Google account.">
+<meta name="twitter:image:alt" content="Is my Google account safe? A free, private, step-by-step check.">
 <meta name="twitter:image" content="https://ashtechhub.github.io/Google-Account-Safety-Check/og-image.png">
 <meta property="og:url" content="https://ashtechhub.github.io/Google-Account-Safety-Check/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234b5bd6'%3E%3Cpath d='M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.5 13.5L7 12l1.41-1.41L10.5 12.67l5.09-5.09L17 9l-6.5 6.5z'/%3E%3C/svg%3E">
@@ -32,7 +38,7 @@
   --surf-3:#e6ebf4;
   --ink:#141a26;
   --mut:#5b6575;
-  --mut-2:#8b94a5;
+  --mut-2:#667085;
   --line:#e4e8f1;
   --acc:#3f4fd0;
   --acc-strong:#3140b8;
@@ -105,12 +111,12 @@ h3{font-size:1.05rem;margin:1.1rem 0 .4rem}
 p{margin:0 0 .7em}
 a{color:var(--acc)}
 strong{font-weight:750}
-.skip{position:absolute;left:-9999px;top:0;background:var(--acc);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;z-index:80;text-decoration:none;font-weight:700}
+.skip{position:absolute;left:-9999px;top:0;background:var(--acc);color:var(--on);padding:10px 16px;border-radius:0 0 10px 0;z-index:80;text-decoration:none;font-weight:700}
 .skip:focus{left:0}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 
-.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid transparent}
+.top{position:sticky;top:0;z-index:40;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid transparent}
 body.scrolled .top{border-bottom-color:var(--line)}
 .top-in{display:flex;align-items:center;gap:10px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:10px}
 .brand{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:750;letter-spacing:-.02em}
@@ -130,6 +136,7 @@ a.btn.ghost,button.alt{background:var(--surf);color:var(--ink);border-color:var(
 a.btn.ghost{background:var(--acc-soft);color:var(--acc);border-color:var(--acc-line)}
 button:active,a.btn:active{transform:scale(.985)}
 :is(button,a,input,summary):focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
+h1:focus,h2:focus{outline:none}
 .block{display:flex;width:100%}
 .sharebtn{
   flex:none;min-height:44px;padding:0 14px 0 12px;border-radius:999px;
@@ -180,7 +187,7 @@ body.helper .ot{display:block}
 .back{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:4px;color:var(--acc);font-weight:750;text-decoration:none}
 .back::before{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:4px}
 .panel{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 18px 8px;margin:4px 0 18px}
-.panel.sos{border-color:var(--bad-line);background:color-mix(in srgb,var(--bad-bg) 55%,var(--surf))}
+.panel.sos{border-color:var(--bad-line);background:var(--bad-bg);background:color-mix(in srgb,var(--bad-bg) 55%,var(--surf))}
 .eyebrow{font-size:.72rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--mut-2);margin:0 0 6px}
 .lead2{color:var(--mut);margin-top:8px}
 .q{font-weight:750;margin:18px 0 8px}
@@ -259,14 +266,14 @@ footer p{margin:.35em 0}
 .tone-bad{color:var(--bad)}
 .tone-warn{color:var(--warn)}
 
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:35;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid var(--line)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid var(--line)}
 .dock-in{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 .dock-copy{display:flex;flex-direction:column;min-width:0;line-height:1.2}
 .dock-copy strong{font-size:1rem;letter-spacing:-.02em}
 .dock-copy span{color:var(--mut);font-size:.85rem;font-weight:650}
 .dock .btn{margin-left:auto;min-height:46px;padding:10px 16px;border-radius:14px}
 
-dialog.sheet{border:0;padding:0;background:var(--surf);color:var(--ink);width:min(100%,460px);max-width:100%;margin:auto auto 0;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.28)}
+dialog.sheet{border:0;padding:0;background:var(--surf);color:var(--ink);width:min(100%,460px);max-width:100%;margin:auto auto 0;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.28);max-height:calc(100dvh - 16px);overflow-y:auto}
 dialog.sheet::backdrop{background:rgba(10,14,24,.55)}
 @media (min-width:600px){dialog.sheet{margin:auto;border-radius:22px}}
 .sheet-in{padding:8px 18px calc(18px + env(safe-area-inset-bottom))}
@@ -290,7 +297,7 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
 .printonly{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
-  :root{color-scheme:light}
+  :root{color-scheme:light;--bg:#fff;--surf:#fff;--surf-2:#f1f3f9;--ink:#111;--mut:#444;--mut-2:#555;--line:#ccd2de;--acc:#3f4fd0;--ok:#0e7a48;--ok-bg:#e8f6ef;--ok-line:#c3e6d4;--ok-fill:#0e7a48;--bad:#c4271c;--bad-bg:#fdeeed;--bad-line:#f2cbc7;--bad-fill:#c4271c;--warn:#8a4b08;--warn-bg:#fdf3e6;--warn-line:#f0d7b4;--warn-fill:#8a4b08}
   .noprint,header,.dock,#home,#checkhost,#sos,#warnbar{display:none!important}
   #results{display:block!important}
   #results[hidden]{display:block!important}
@@ -306,7 +313,7 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
 </style>
 </head>
 <body>
-<a class="skip" href="#checks">Skip to the checks</a>
+<a class="skip" id="skiplink" href="#checks">Skip to the checks</a>
 <div id="live" class="sr" aria-live="polite"></div>
 <header class="top noprint">
   <div class="wrap top-in">
@@ -315,14 +322,14 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
   </div>
   <i class="tb" id="tb" aria-hidden="true"></i>
 </header>
-<main class="wrap">
+<main class="wrap" id="main">
 <div id="warnbar" class="warnbar" role="alert" hidden></div>
 
 <div id="home">
   <div class="intro">
-    <h1>Is my Google account safe?</h1>
+    <h1 id="h-home">Is my Google account safe?</h1>
     <p class="lead">Pick one check, or walk through all of them. This page cannot see your account. Nothing you type is saved.</p>
-    <p class="meta">Free · Private · About 10 minutes</p>
+    <p class="meta">Free · Private · 10–15 minutes</p>
     <div class="stack">
       <a class="btn block" id="go" href="#devices"><span id="go-label">Check everything</span></a>
       <a class="quiet-alert" href="#sos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17v.01"/></svg> I think I'm hacked</a>
@@ -549,7 +556,6 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
       <button type="button" class="bad" data-v="1" aria-pressed="false">A leak was found</button>
     </div>
     <div class="tip act"><strong>Do this:</strong> if you reused that password, change it everywhere you used it, including Google. Turn on the extra sign-in lock if it is off.</div>
-    <div class="tip help"></div>
     <details class="why"><summary>What a leak means</summary><p>Breach lists are used for phishing and for trying old passwords on other sites. A clean result is good news, not a guarantee. Some breaches are never published.</p></details>
     <a class="nxt" href="#recovery"><span>Next<span class="hint">Backup email and phone</span></span></a>
   </section>
@@ -611,7 +617,7 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
       <button type="button" class="unsure" data-answer="mail" data-v="unsure" aria-pressed="false">I'm not sure</button>
     </div>
     <div class="tip act"><strong>Do this:</strong> delete unknown forwarding addresses, filters, “send mail as” addresses, and anyone listed under access to the account.</div>
-    <div class="tip help"><strong>Not sure?</strong> If forwarding is empty and you don't see another person's name, you can mark this fine.</div>
+    <div class="tip help"><strong>Not sure?</strong> If forwarding is empty, no filter forwards or deletes mail, and no other person is listed, you can mark this fine. Otherwise ask someone you trust to look with you.</div>
     <details class="why">
       <summary>What to look at on that page</summary>
       <ul>
@@ -630,7 +636,7 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
   <a class="back noprint" href="#home">All checks</a>
   <div class="panel">
     <p class="printonly">Google Account Safety Check · <span id="print-url"></span></p>
-    <h2>Your results</h2>
+    <h2 id="h-results">Your results</h2>
     <p class="lead2">Change any check, then come back. This updates on its own.</p>
     <div id="smo" aria-live="polite"></div>
     <div class="reset-wrap noprint"><button type="button" class="alt block" id="rst">Reset all answers</button></div>
@@ -640,7 +646,7 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
 <div id="sos" hidden>
   <a class="back noprint" href="#home">All checks</a>
   <div class="panel sos">
-    <h2>If you're hacked right now</h2>
+    <h2 id="h-sos">If you're hacked right now</h2>
     <p class="lead2">Do these in order, on a phone or computer you trust. Each link opens in a new tab.</p>
     <ol>
       <li><a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener noreferrer">Start account recovery</a> if you can't sign in.</li>
@@ -764,7 +770,7 @@ function statusOf(id){
 }
 function isChecked(id){const s=statusOf(id);return s==='ok'||s==='sus'||s==='unsure'}
 function titleOf(id){const el=document.querySelector('#card-'+id+' .card-title');return el?el.textContent:id}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function passwordLine(){
   if(state.pw>0)return 'Found in known leaks ('+state.pw.toLocaleString()+' times)';
   if(state.pwg===1)return 'Password Checkup found a problem';
@@ -854,12 +860,14 @@ function paint(opts){
   if(!opts||opts.save!==false)save();
 }
 
+let firstRoute=true;
 function route(){
   let h=location.hash||'#home';
   if(h==='#trust'){h='#home';$('trustmore').open=true}
+  if(h==='#checks')h='#home';
   const alias={
-    '#home':'home','#results':'results','#sm':'results','#sos':'sos','#au':'home',
-    '#pw':'password','#br':'email','#devices':'devices','#alerts':'alerts','#lock':'lock',
+    '#home':'home','#results':'results','#sos':'sos',
+    '#devices':'devices','#alerts':'alerts','#lock':'lock',
     '#password':'password','#email':'email','#recovery':'recovery','#apps':'apps','#mail':'mail'
   };
   let view=alias[h]||'home';
@@ -874,14 +882,17 @@ function route(){
   const dockBtn=$('dockbtn');
   if(view==='results'){dockBtn.textContent='All checks';dockBtn.href='#home';dockBtn.classList.add('ghost')}
   else{dockBtn.textContent='See results';dockBtn.href='#results';dockBtn.classList.remove('ghost')}
-  window.scrollTo(0,0);
+  if((location.hash||'')!=='#checks')window.scrollTo(0,0);
   if((location.hash||'')==='#trust'){
     $('trustmore').open=true;
     $('trustmore').scrollIntoView({block:'start'});
-  }else if(view==='check'){
-    const t=document.querySelector('[data-check="'+check+'"] h2');
+  }else if((location.hash||'')==='#checks'){
+    const c=$('checks');c.scrollIntoView({block:'start'});c.tabIndex=-1;c.focus({preventScroll:true});
+  }else if(!firstRoute){
+    const t=view==='check'?document.querySelector('[data-check="'+check+'"] h2'):$('h-'+view);
     if(t){t.tabIndex=-1;t.focus({preventScroll:true})}
   }
+  firstRoute=false;
 }
 addEventListener('hashchange',route);
 document.querySelectorAll('a[href="#trust"]').forEach(a=>a.addEventListener('click',()=>{$('trustmore').open=true}));
@@ -902,7 +913,7 @@ document.body.addEventListener('click',e=>{
   if(state.answers[id]===v)delete state.answers[id];
   else state.answers[id]=v;
   paint();
-  announce(titleOf(id)+'. '+(state.answers[id]?LABELS[state.answers[id]]:'Cleared')+'. '+ORDER.filter(isChecked).length+' of 8 checked.');
+  announce(titleOf(id)+'. '+(state.answers[id]?LABELS[state.answers[id]]:'Cleared')+'. '+ORDER.filter(isChecked).length+' of '+ORDER.length+' checked.');
 });
 document.querySelectorAll('#pgc button').forEach(b=>b.addEventListener('click',()=>{
   const v=+b.dataset.v;
@@ -1013,12 +1024,12 @@ function renderResults(){
       ''
     ];
     ORDER.forEach((id,i)=>{lines.push((i+1)+'. '+titleOf(id)+': '+detailOf(id))});
-    lines.push('','https://ashtechhub.github.io/Google-Account-Safety-Check/');
+    lines.push('',OFFICIAL_URL);
     try{
       await copyText(lines.join('\n'));
       copyBtn.textContent='Copied';
       setTimeout(()=>{if(copyBtn)copyBtn.textContent='Copy summary'},2000);
-    }catch(e){copyBtn.textContent='Use Print / PDF'}
+    }catch(e){copyBtn.textContent='Use Print / PDF';setTimeout(()=>{if(copyBtn)copyBtn.textContent='Copy summary'},3000)}
   };
   $('prt').onclick=()=>window.print();
   $('shr2').onclick=openShare;
@@ -1083,7 +1094,7 @@ async function nativeShare(){
     ['WhatsApp','https://wa.me/?text='+tu,'wa',1,'#25D366'],
     ['Telegram','https://t.me/share/url?url='+u+'&text='+t,'tg',1,'#2AABEE'],
     ['Facebook','https://www.facebook.com/sharer/sharer.php?u='+u,'fb',1,'#0866FF'],
-    ['X','https://twitter.com/intent/tweet?text='+t+'&url='+u,'x',1,'#111111'],
+    ['X','https://x.com/intent/post?text='+t+'&url='+u,'x',1,'#111111'],
     ['Email','mailto:?subject='+encodeURIComponent('Is my Google account safe?')+'&body='+tu,'mail',0,'#5b6b82'],
     ['Messages','sms:?&body='+tu,'sms',0,'#2fb457']
   ];
