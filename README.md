@@ -2,96 +2,103 @@
 
 **Official site:** https://ashtechhub.github.io/Google-Account-Safety-Check/
 
-This is the only official address. Copies elsewhere are not made or checked by AshMade. If the page is opened on any other address, it shows a red warning.
+This is the **only official address**. Copies hosted elsewhere are unauthorized and are not created or checked by AshMade (AshTechHub). If this page is opened on another web address or inside another site, it displays a red warning (and local `file://` copies display a notice).
 
-A free, simple guide to help you check whether your Google account may be compromised.
+A free, private, mobile-friendly checklist to help both **non-technical** and **technical** users check whether their Google account may have been compromised.
 
-**Important:** this is a guide, not a detector. Only Google can see real login activity, so no outside tool can prove an account is safe.
+> **Important:** This is a guided checklist, not a scanner. Only Google can see real login activity, so no outside tool can guarantee an account is safe.
 
-## What it does
+## What it checks
 
-The page walks through eight checks. You can open any one, or let **Check everything** take you through them in order.
+You can open any single check in one tap, jump straight to Google via **Quick links**, or tap **Check everything** to walk through all eight checks in order.
 
 **Start here** (these three catch most break-ins):
 
-1. **Who is signed in:** look for phones or computers you don't recognize.
-2. **Sign-in alerts:** look for places or times you don't recognize.
-3. **Extra lock:** make sure 2-Step Verification or a passkey is on and every phone or key listed is yours.
+1. **Who is signed in?** — Check phones, tablets, and computers on the account.
+2. **Any sign-in you don't recognize?** — Review recent security alerts for unfamiliar places or times.
+3. **Extra lock when you sign in** — Confirm 2-Step Verification or a passkey is on and every listed device/app is yours.
 
 **Also check:**
 
-4. **Password:** opens Google's Password Checkup first (no typing). Optionally checks a password against known leaks with the free Pwned Passwords service; the manual field is tucked away so most people never type anything.
-5. **Email leak:** links to Have I Been Pwned and explains how to read the result.
-6. **Backup email and phone:** confirm both recovery contacts are yours.
-7. **Apps using your account:** remove third-party apps you don't recognize.
-8. **Mail copying:** look for unknown forwarding, filters and delegates in Gmail.
-
-Each check shows what is normal, links to the right Google page, and asks you to mark it as fine, wrong or not sure. A short tip then says what to do.
+4. **Is my password in a leak?** — Opens Google's Password Checkup first (no typing needed). An optional, tucked-away *Advanced* check lets technical users test a reused password against Pwned Passwords using k-anonymity.
+5. **Has this Gmail been leaked?** — Links to Have I Been Pwned and explains what a breach means.
+6. **Backup email and phone** — Confirms both recovery email and recovery phone belong to you.
+7. **Apps using your account** — Reviews and removes third-party apps you don't recognize.
+8. **Is your mail being copied?** — Checks Gmail forwarding, filters, "Send mail as", and delegation (with phone "Desktop site" instructions and an option to check later on a computer).
 
 Also included:
 
-- **Results page:** a plain-language verdict, a status for every check, a copyable summary, a print view that shows only the results, and a recovery list if anything looks wrong.
-- **Print a blank checklist:** a printable paper version.
-- **Helper mode:** for walking someone else through their own device, with a short line to say at each step.
-- **Emergency steps:** an ordered list for an account that seems hacked right now (the "I think I'm hacked" link).
-- **Share button:** opens a share sheet with WhatsApp, Telegram, Facebook, X, email and text links, a copy-link button, and (where the browser supports it) a **More** button for the system share sheet, which includes Instagram. Only the official URL is shared.
-- A **skip link**, a `<noscript>` list of direct links, light and dark themes, and print styles.
+- **Direct domain hints:** Every external button shows the exact domain it opens (for example `myaccount.google.com` or `haveibeenpwned.com`) to build safe link-checking habits.
+- **Quick links (direct to Google):** Collapsed shortcut list on the home screen for technical users who want 1-tap access without stepping through cards.
+- **Bonus checks (optional):** Pointers for Google Photos Partner Sharing, browser extensions, and shared Google Drive files.
+- **Helper mode:** Switch to **Helping someone** for short prompts to read aloud while walking someone else through their own device.
+- **Emergency steps:** Ordered checklist behind **I think I'm hacked**.
+- **Results, Copy & Print:** Clear verdict, per-check summary, copyable summary, printable results view, and a printable blank paper checklist.
+- **Mobile & in-app browser friendly:** Responsive layout with safe-area insets, OS-aware `sms:` sharing, legacy WebView fallbacks, light/dark themes, and a gentle tip when opened inside an in-app browser (like Instagram or Facebook).
+- **Accessibility:** Skip link, `<noscript>` fallback links, keyboard focus management, `aria-live` announcements, and WCAG AA contrast.
 
-## Layout
+## Why this site can be trusted (and how to verify)
 
-- **Top bar:** the name on the left and a Share button on the right, always in reach, with a thin progress line underneath.
-- **Intro:** one clear "Check everything" button, a quiet "I think I'm hacked" link, a "For me / Helping someone" switch, then two short lists of checks and two folded notes ("Before you start", "After the check").
-- **One check per screen:** each check opens on its own page, so nothing is long or crowded. A bottom bar shows how many are done and leads to the results.
-- **Still one page:** one static file. The only extra file is `og-image.png`, the preview picture shown when the link is shared.
-
-## Don't type passwords into sites you don't trust
-
-As a general rule, never type a password into a website you don't fully trust. Whoever runs a site can capture what you type, and scammers copy real-looking pages to steal passwords. For Google itself, only type your password on `accounts.google.com`.
-
-## Why this site can be trusted (and how to check)
-
-- **Official address:** `ashtechhub.github.io/Google-Account-Safety-Check`, hosted by GitHub Pages under the AshTechHub account.
-- **No server of its own:** one static file, no login, no database.
-- **Readable:** open `index.html` (or View source in your browser) and read exactly what it does.
-- **Enforced by your browser:** a Content-Security-Policy in the page limits it to contacting one outside service, `api.pwnedpasswords.com`. Passwords are hashed in your browser and only the first 5 characters of the hash are sent (the k-anonymity method).
-- **You can skip typing:** the page offers Google's Password Checkup first, and the other checks never ask for a password.
-- **Share and copy are user-initiated:** nothing leaves the device until the Share or Copy buttons are pressed.
-
-A website can't prove its own honesty, so don't rely on this page alone: check the address bar, and prefer the no-typing option if in doubt.
+- **One official address:** `ashtechhub.github.io/Google-Account-Safety-Check` on GitHub Pages under `AshTechHub`.
+- **No server, no login, no tracking:** One static HTML file with no cookies, analytics, or database.
+- **Strict Content-Security-Policy:** Executable scripts are locked by a **SHA-256 hash** (no `script-src 'unsafe-inline'`), and network requests are restricted to `api.pwnedpasswords.com` only.
+- **No password required:** Google's Password Checkup is always the primary option. Never type a Google password into a website you don't trust — only on `accounts.google.com`.
+- **Inspectable source:** You can read `index.html` right here on GitHub (or via View Source) to confirm exactly what it runs.
+- **User-initiated actions only:** Share and Copy run only when you press them.
 
 ## Privacy
 
-- A password you type is never saved. It is cleared after the check.
-- Your answers (fine, wrong, not sure) are kept only in your browser's session storage so a refresh doesn't lose them. They stay in that tab, are never sent anywhere, and are cleared when you press **Start over** or close the tab.
-- There is no tracking, no analytics and no cookies.
+- Passwords typed into the optional advanced check are hashed locally in your browser (SHA-1), sent only as the first 5 hex characters with `Add-Padding: true`, never saved, and cleared immediately after checking or when leaving/hiding the tab.
+- Checklist answers stay only in your browser tab's `sessionStorage` and are never sent anywhere. They clear when you press **Reset all answers** or close the tab.
+- There are no cookies, no tracking, and no analytics.
 
-## Files
+## Project files
 
-- `index.html`: the whole site (page, styles and script in one file).
-- `og-image.png`: the 1200×630 dark preview image used by `og:image` and `twitter:image` when the link is shared. Keep it in the same folder as `index.html` on GitHub Pages.
-- `README.md`, `SECURITY.md`, `LICENSE`: documentation and licence.
+- `index.html` — The complete single-file web app (HTML, CSS, JS).
+- `og-image.png` — 1200x630 social preview image showing the unified name and official address.
+- `README.md` — Project overview and setup instructions.
+- `SECURITY.md` — Security promises, reporting instructions, and CSP hash maintenance guide.
+- `LICENSE` — Source-available, all-rights-reserved license (auditable, not permitted for cloning/republishing).
+- `.gitattributes` — Enforces LF line endings so the CSP script hash matches byte-for-byte on GitHub Pages.
+- `.gitignore` — Excludes OS and editor temporary files.
+- `.nojekyll` — Serves static files cleanly on GitHub Pages without Jekyll processing.
 
-## Run it yourself
+## Publishing to GitHub Pages
 
-Download `index.html` and open it in a modern browser. No install or build step is needed. The password check needs an internet connection and a secure context, so it works most reliably over HTTPS or a local static server (for example `python3 -m http.server`) rather than `file://`.
+1. Initialize and push this folder to a **public** GitHub repository named `Google-Account-Safety-Check` under `AshTechHub`:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial release of Account Safety Check"
+   git branch -M main
+   git remote add origin https://github.com/AshTechHub/Google-Account-Safety-Check.git
+   git push -u origin main
+   ```
+2. On GitHub, go to **Settings -> Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
+3. Wait a minute for the site to go live at `https://ashtechhub.github.io/Google-Account-Safety-Check/`.
+4. Turn on private reporting: **Settings -> Code security -> Private vulnerability reporting -> Enable**.
 
-If you host your own copy, also update the `og:image`, `twitter:image`, `og:url` and `canonical` addresses in the page head. Change `OFFICIAL_HOST` and `OFFICIAL_URL` near the top of the script, or visitors will see the "not the official address" warning. Also update `LINKS_REVIEWED` (format `YYYY-MM`) when you re-check Google's settings URLs; it is shown as "Links checked: …" in the trust section. The MIT license lets you copy and modify this, as long as the copyright notice stays.
+## Local testing
+
+Do not open `index.html` only via `file://` if testing the password breach check or clipboard API (they require a secure context). Run a quick local server instead:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
 
 ## Limitations
 
-- "No breaches found" does not mean your account is safe.
-- Google may change its settings page links over time. Please report any that break.
-- Work or school accounts are managed by an admin, so some pages may differ or be missing.
-- It does not scan for viruses or read your Gmail.
-
-## Feedback & issues
-
-Spotted a broken Google link or confusing wording? Open an issue in this repository. To report a security problem privately, see [SECURITY.md](SECURITY.md).
+- "No problems found" does not prove an account is completely safe.
+- Google occasionally moves settings URLs. Please open an issue if any link changes.
+- Work or school accounts are managed by an administrator, so some pages may differ.
+- This guide does not scan devices for malware or read Gmail messages.
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 AshMade (AshTechHub).
+Copyright (c) 2026 AshMade (AshTechHub). All rights reserved. See [LICENSE](LICENSE).
 
 ## Disclaimer
 
-Independent project by **AshMade**. Not affiliated with Google or Have I Been Pwned.
+Independent project by **AshMade (AshTechHub)**. Not affiliated with Google LLC or Have I Been Pwned.
