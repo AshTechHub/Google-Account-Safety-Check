@@ -1,8 +1,8 @@
-# Account Safety Check
+# Google Account Safety Check
 
 **Official site:** https://ashtechhub.github.io/Google-Account-Safety-Check/
 
-This is the **only official address**. Copies hosted elsewhere are unauthorized and are not created or checked by AshMade (AshTechHub). If this page is opened on another web address or inside another site, it displays a red warning (and local `file://` copies display a notice).
+This is the **only official address**. Copies hosted elsewhere are unauthorized and are not created or checked by AshTechHub. If this page is opened on another web address or inside another site, it displays a red warning (and local `file://` copies display a notice).
 
 A free, private, mobile-friendly checklist to help both **non-technical** and **technical** users check whether their Google account may have been compromised.
 
@@ -69,7 +69,7 @@ Also included:
    ```bash
    git init
    git add .
-   git commit -m "Initial release of Account Safety Check"
+   git commit -m "Update Google Account Safety Check"
    git branch -M main
    git remote add origin https://github.com/AshTechHub/Google-Account-Safety-Check.git
    git push -u origin main
@@ -97,8 +97,8 @@ Then visit `http://localhost:8000`.
 
 ## License
 
-Copyright (c) 2026 AshMade (AshTechHub). All rights reserved. See [LICENSE](LICENSE).
+Copyright (c) 2026 AshTechHub. All rights reserved. See [LICENSE](LICENSE).
 
 ## Disclaimer
 
-Independent project by **AshMade (AshTechHub)**. Not affiliated with Google LLC or Have I Been Pwned.
+Independent project by **AshTechHub**. Not affiliated with Google LLC or Have I Been Pwned.
