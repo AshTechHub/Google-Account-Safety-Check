@@ -245,9 +245,16 @@ body.helper .helper-say{display:block;background:var(--acc-soft);border:1px soli
 .tip.help{background:var(--warn-bg);border:1px solid var(--warn-line)}
 .tip.later{background:var(--acc-soft);border:1px solid var(--acc-line)}
 .gap{height:8px}
-.nxt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin:16px -18px 0;padding:8px 18px 10px;border-top:1px solid var(--line);color:var(--acc);font-weight:700;text-decoration:none}
-.nxt .hint{display:block;color:var(--mut);font-weight:600;font-size:.82rem}
-.nxt::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);flex:none}
+.stepnav{display:grid;grid-template-columns:1fr 1fr;margin:16px -18px 0;border-top:1px solid var(--line)}
+.stepnav a{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 16px;text-decoration:none;font-weight:700;line-height:1.25;min-width:0}
+.stepnav a:active{background:var(--surf-2)}
+@media (hover:hover){.stepnav a:hover{background:var(--surf-2)}}
+.stepnav .prv{color:var(--mut);justify-content:flex-start;text-align:left;border-right:1px solid var(--line)}
+.stepnav .prv::before{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);flex:none}
+.stepnav .nxt{color:var(--acc);justify-content:flex-end;text-align:right}
+.stepnav .nxt::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);flex:none}
+.stepnav .hint{display:block;color:var(--mut);font-weight:600;font-size:.78rem;margin-top:2px}
+.stepnav a:focus-visible{outline-offset:-3px;border-radius:10px}
 
 details.why{margin:14px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--surf-2);overflow:hidden}
 details.why[open]{background:var(--surf)}
@@ -547,7 +554,10 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
     <div class="tip act"><strong>Do this:</strong> open the unknown device and choose <strong>Sign out</strong>. Then change your password.</div>
     <div class="tip help"><strong>Not sure?</strong> Don't change settings yet. Ask someone you trust, or open <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Security Checkup</a>.</div>
     <details class="why"><summary>More detail</summary><p>Sign out only of devices you don't know. Signing out of your own phone will ask you to sign in again, which is harmless but annoying. Work or school devices may be managed by an admin.</p></details>
-    <a class="nxt" href="#alerts"><span>Next<span class="hint">Sign-in alerts</span></span></a>
+    <nav class="stepnav" aria-label="Check navigation">
+      <a class="prv" href="#home"><span>Back<span class="hint">All checks</span></span></a>
+      <a class="nxt" href="#alerts"><span>Next<span class="hint">Sign-in alerts</span></span></a>
+    </nav>
   </section>
 
   <section class="panel check" data-check="alerts" hidden>
@@ -568,7 +578,10 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
     <div class="tip act"><strong>Do this:</strong> follow Google's prompts on that alert, then change your password and sign out of devices you don't know.</div>
     <div class="tip help"><strong>Not sure?</strong> Compare the alert with phones you own. If you still can't tell, don't ignore it — ask someone you trust.</div>
     <details class="why"><summary>More detail</summary><p>Google's own <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer">Security Checkup</a> walks through the same alerts if this list is hard to read.</p></details>
-    <a class="nxt" href="#lock"><span>Next<span class="hint">Extra sign-in lock</span></span></a>
+    <nav class="stepnav" aria-label="Check navigation">
+      <a class="prv" href="#devices"><span>Back<span class="hint">Who is signed in</span></span></a>
+      <a class="nxt" href="#lock"><span>Next<span class="hint">Extra sign-in lock</span></span></a>
+    </nav>
   </section>
 
   <section class="panel check" data-check="lock" hidden>
@@ -589,7 +602,10 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
     <div class="tip act"><strong>Do this:</strong> remove any phone, key, or app you don't recognize. If the extra lock is off, turn it on and save the backup codes somewhere that isn't your email.</div>
     <div class="tip help"><strong>Not sure?</strong> If you see your own phone number, that is a good sign. Leave unknown entries alone until someone you trust can look with you.</div>
     <details class="why"><summary>More detail</summary><p>A passkey is a sign-in stored on your phone or computer. It is free and blocks most account takeovers. Backup codes are for when you lose your phone — print them or save them outside Google.</p></details>
-    <a class="nxt" href="#password"><span>Next<span class="hint">Password leak</span></span></a>
+    <nav class="stepnav" aria-label="Check navigation">
+      <a class="prv" href="#alerts"><span>Back<span class="hint">Sign-in alerts</span></span></a>
+      <a class="nxt" href="#password"><span>Next<span class="hint">Password leak</span></span></a>
+    </nav>
   </section>
 
   <section class="panel check" data-check="password" hidden>
@@ -625,7 +641,10 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
       <p>Your browser turns the password into a SHA-1 code (hash). Only the first 5 characters of that code are sent to <code>api.pwnedpasswords.com</code> with padding enabled. Your browser checks the rest locally. The password itself never leaves your device and is cleared if you switch away or close the tab.</p>
       <p>For Google itself, type your password only at <strong>accounts.google.com</strong>.</p>
     </details>
-    <a class="nxt" href="#email"><span>Next<span class="hint">Email leaks</span></span></a>
+    <nav class="stepnav" aria-label="Check navigation">
+      <a class="prv" href="#lock"><span>Back<span class="hint">Extra sign-in lock</span></span></a>
+      <a class="nxt" href="#email"><span>Next<span class="hint">Email leaks</span></span></a>
+    </nav>
   </section>
 
   <section class="panel check" data-check="email" hidden>
@@ -645,7 +664,10 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
     <div class="tip act"><strong>Do this:</strong> if you reused that password, change it everywhere you used it, including Google. Turn on the extra sign-in lock if it is off.</div>
     <div class="tip help"><strong>Not sure?</strong> You can skip this for now and come back later. Making sure your password is unique and 2-Step Verification is on protects you even if your email address appears in a breach.</div>
     <details class="why"><summary>What a leak means</summary><p>Breach lists are used for phishing and for trying old passwords on other sites. A clean result is good news, not a guarantee. Some breaches are never published.</p></details>
-    <a class="nxt" href="#recovery"><span>Next<span class="hint">Backup email and phone</span></span></a>
+    <nav class="stepnav" aria-label="Check navigation">
+      <a class="prv" href="#password"><span>Back<span class="hint">Password leak</span></span></a>
+      <a class="nxt" href="#recovery"><span>Next<span class="hint">Backup email and phone</span></span></a>
+    </nav>
   </section>
 
   <section class="panel check" data-check="recovery" hidden>
@@ -669,7 +691,10 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
     <div class="tip act"><strong>Do this:</strong> replace them with your own email and phone. Someone who changes these can lock you out and get back in later.</div>
     <div class="tip help"><strong>Not sure?</strong> If you don't recognize an address, treat it as wrong. Ask the account owner before you delete anything.</div>
     <details class="why"><summary>More detail</summary><p>Attackers change recovery contacts so password resets go to them. If you no longer control the backup email, you do not control the account.</p></details>
-    <a class="nxt" href="#apps"><span>Next<span class="hint">Apps using your account</span></span></a>
+    <nav class="stepnav" aria-label="Check navigation">
+      <a class="prv" href="#email"><span>Back<span class="hint">Email leaks</span></span></a>
+      <a class="nxt" href="#apps"><span>Next<span class="hint">Apps using your account</span></span></a>
+    </nav>
   </section>
 
   <section class="panel check" data-check="apps" hidden>
@@ -690,7 +715,10 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
     <div class="tip act"><strong>Do this:</strong> open the app in the list and remove its access. Removing a real app only means you may have to allow it again later.</div>
     <div class="tip help"><strong>Not sure?</strong> If the name isn't familiar, remove it. You can always connect a real app again.</div>
     <details class="why"><summary>More detail</summary><p>Access can include Gmail, Drive, or your name and photo, depending on what was allowed. You don't have to understand each permission to remove an app you don't know.</p></details>
-    <a class="nxt" href="#mail"><span>Next<span class="hint">Mail being copied</span></span></a>
+    <nav class="stepnav" aria-label="Check navigation">
+      <a class="prv" href="#recovery"><span>Back<span class="hint">Backup email and phone</span></span></a>
+      <a class="nxt" href="#mail"><span>Next<span class="hint">Mail being copied</span></span></a>
+    </nav>
   </section>
 
   <section class="panel check" data-check="mail" hidden>
@@ -722,7 +750,10 @@ button.x{width:40px;min-height:40px;padding:0;border-radius:50%;background:var(-
         <li>On desktop Gmail, scroll to the bottom right of your inbox and check <strong>Last account activity → Details</strong>.</li>
       </ul>
     </details>
-    <a class="nxt" href="#results"><span>See your results<span class="hint">Summary of every check</span></span></a>
+    <nav class="stepnav" aria-label="Check navigation">
+      <a class="prv" href="#apps"><span>Back<span class="hint">Apps using your account</span></span></a>
+      <a class="nxt" href="#results"><span>See results<span class="hint">Summary of checks</span></span></a>
+    </nav>
   </section>
 </div>
 
